@@ -269,6 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 938493bc5d0630b4fbcb6ef8f04889c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HelloGrid
+  levelFile: {fileID: 4900000, guid: 4f25c5e3f0d083747802d3005fb89139, type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
