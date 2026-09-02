@@ -1,0 +1,40 @@
+using UnityEngine;
+
+public class MazeBuilder : MonoBehaviour
+{
+    [SerializeField] private TileVisuals tileVisuals;
+
+    private GameObject[,] tileObjects;
+    private MazeGrid maze;
+
+    public void Build(MazeGrid grid)
+    {
+        maze = grid;
+        tileVisuals.Initialize();
+
+        tileObjects = new GameObject[maze.Width, maze.Height];
+
+        for (int x = 0; x < maze.Width; x++)
+        {
+            for (int y = 0; y < maze.Height; y++)
+            {
+                SpawnTile(new Vector2Int(x, y));
+            }
+        }
+    }
+
+    private void SpawnTile(Vector2Int cell)
+    {
+        CellType type = maze.GetCellType(cell);
+        GameObject prefab = tileVisuals.GetPrefab(type);
+
+        if (prefab == null)
+            return;
+
+        Vector3 position = maze.GridToWorld(cell);
+        GameObject tile = Instantiate(prefab, position, Quaternion.identity, transform);
+        tile.name = $"Tile_{cell.x}_{cell.y}";
+
+        tileObjects[cell.x, cell.y] = tile;
+    }
+}

@@ -3,6 +3,7 @@ using UnityEngine;
 public class HelloGrid : MonoBehaviour
 {
     [SerializeField] private TextAsset levelFile;
+    [SerializeField] private MazeBuilder builder;
 
     void Start()
     {
@@ -12,20 +13,15 @@ public class HelloGrid : MonoBehaviour
             return;
         }
 
-        MazeGrid maze = MazeLoader.Load(levelFile);
+        if (builder == null)
+        {
+            Debug.LogError("No maze builder assigned.");
+            return;
+        }
 
+        MazeGrid maze = MazeLoader.Load(levelFile);
         Debug.Log($"Loaded maze: {maze.Width} x {maze.Height}");
 
-        // Print top row first so the console matches the file
-        for (int y = maze.Height - 1; y >= 0; y--)
-        {
-            string row = "";
-            for (int x = 0; x < maze.Width; x++)
-            {
-                CellType type = maze.GetCellType(new Vector2Int(x, y));
-                row += (type == CellType.Wall) ? "#" : ".";
-            }
-            Debug.Log($"y={y}  {row}");
-        }
+        builder.Build(maze);
     }
 }
