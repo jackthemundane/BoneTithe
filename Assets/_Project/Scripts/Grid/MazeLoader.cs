@@ -9,11 +9,10 @@ public static class MazeLoader
         { '.', CellType.Floor }
     };
 
-    public static MazeGrid Load(TextAsset file)
+    public static LevelData Load(TextAsset file)
     {
         string[] lines = file.text.Split('\n');
 
-        // Trim each line and drop any empty ones (trailing newline at end of file)
         List<string> rows = new List<string>();
         foreach (string line in lines)
         {
@@ -26,6 +25,7 @@ public static class MazeLoader
         int width = rows[0].Length;
 
         MazeGrid maze = new MazeGrid(width, height);
+        LevelData level = new LevelData(maze);
 
         for (int row = 0; row < height; row++)
         {
@@ -34,18 +34,35 @@ public static class MazeLoader
             for (int col = 0; col < line.Length; col++)
             {
                 char c = line[col];
+                Vector2Int cell = new Vector2Int(col, height - 1 - row);
 
-                // Row 0 is the TOP of the file, which is the HIGHEST y
-                int x = col;
-                int y = height - 1 - row;
-
-                if (charMap.TryGetValue(c, out CellType type))
-                    maze.SetCellType(new Vector2Int(x, y), type);
-                else
-                    Debug.LogWarning($"Unknown character '{c}' at row {row}, col {col}");
+                ParseCharacter(c, cell, maze, level);
             }
         }
 
-        return maze;
+        return level;
+    }
+    
+    private static void ParseCharacter(char c, Vector2Int cell, MazeGrid maze, LevelData level)
+    {
+        // Entity characters sit on floor
+        switch (c)
+        {
+            case 'P':
+                maze.SetCellType(cell, CellType.Floor);
+                level.SetPlayerStart(cell);
+                return;
+
+            case 'T':
+                maze.SetCellType(cell, CellType.Floor);
+                level.AddTreasure(cell);
+                return;
+        }
+
+        // Otherwise it's terrain
+        if (charMap.TryGetValue(c, out CellType type))
+            maze.SetCellType(cell, type);
+        else
+            Debug.LogWarning($"Unknown character '{c}' at {cell}");
     }
 }

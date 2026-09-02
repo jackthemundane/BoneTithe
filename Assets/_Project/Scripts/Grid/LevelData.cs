@@ -1,0 +1,26 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class LevelData
+{
+    public MazeGrid Grid { get; private set; }
+    public Vector2Int PlayerStart { get; private set; }
+    public List<Vector2Int> TreasurePositions { get; private set; }
+
+    public LevelData(MazeGrid grid)
+    {
+        Grid = grid;
+        TreasurePositions = new List<Vector2Int>();
+        PlayerStart = Vector2Int.one;
+    }
+
+    public void SetPlayerStart(Vector2Int cell)
+    {
+        PlayerStart = cell;
+    }
+
+    public void AddTreasure(Vector2Int cell)
+    {
+        TreasurePositions.Add(cell);
+    }
+}

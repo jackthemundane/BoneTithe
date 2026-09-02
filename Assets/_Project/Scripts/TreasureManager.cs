@@ -1,0 +1,38 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TreasureManager : MonoBehaviour
+{
+    [SerializeField] private GameObject treasurePrefab;
+
+    private Dictionary<Vector2Int, GameObject> treasures = new Dictionary<Vector2Int, GameObject>();
+
+    public int TotalCount { get; private set; }
+    public int CollectedCount { get; private set; }
+
+    public void Spawn(LevelData level)
+    {
+        foreach (Vector2Int cell in level.TreasurePositions)
+        {
+            Vector3 position = level.Grid.GridToWorld(cell) + Vector3.up * 0.5f;
+            GameObject treasure = Instantiate(treasurePrefab, position, Quaternion.identity, transform);
+            treasure.name = $"Treasure_{cell.x}_{cell.y}";
+
+            treasures[cell] = treasure;
+        }
+
+        TotalCount = treasures.Count;
+    }
+
+    public bool TryCollect(Vector2Int cell)
+    {
+        if (!treasures.TryGetValue(cell, out GameObject treasure))
+            return false;
+
+        Destroy(treasure);
+        treasures.Remove(cell);
+        CollectedCount++;
+
+        return true;
+    }
+}

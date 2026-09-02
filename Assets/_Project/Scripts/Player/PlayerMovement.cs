@@ -4,15 +4,17 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private TreasureManager treasureManager;
 
     private MazeGrid maze;
     private Vector2Int currentCell;
     private Vector2Int targetCell;
     private bool isMoving;
 
-    public void Initialize(MazeGrid grid, Vector2Int startCell)
+    public void Initialize(MazeGrid grid, Vector2Int startCell, TreasureManager treasure)
     {
         maze = grid;
+        treasureManager = treasure;
         currentCell = startCell;
         targetCell = startCell;
         transform.position = maze.GridToWorld(startCell);
@@ -58,6 +60,9 @@ public class PlayerMovement : MonoBehaviour
         {
             currentCell = targetCell;
             isMoving = false;
+
+            if (treasureManager != null && treasureManager.TryCollect(currentCell))
+                Debug.Log($"Collected! {treasureManager.CollectedCount} / {treasureManager.TotalCount}");
         }
     }
 
