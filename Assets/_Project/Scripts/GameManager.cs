@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
 public class GameManager : MonoBehaviour
 {
@@ -6,6 +7,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private MazeBuilder builder;
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Vector2Int playerStartCell = new Vector2Int(1, 1);
+    [SerializeField] private CinemachineCamera followCamera;
 
     private MazeGrid maze;
 
@@ -24,5 +26,6 @@ public class GameManager : MonoBehaviour
 
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
         movement.Initialize(maze, playerStartCell);
+        followCamera.Follow = player.transform;
     }
 }
