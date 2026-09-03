@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,8 @@ public class TreasureManager : MonoBehaviour
     [SerializeField] private GameObject treasurePrefab;
 
     private Dictionary<Vector2Int, GameObject> treasures = new Dictionary<Vector2Int, GameObject>();
+
+    public event Action OnTreasureCollected;
 
     public int TotalCount { get; private set; }
     public int CollectedCount { get; private set; }
@@ -33,6 +36,8 @@ public class TreasureManager : MonoBehaviour
         treasures.Remove(cell);
         CollectedCount++;
 
+        OnTreasureCollected?.Invoke();
+        
         return true;
     }
 }
