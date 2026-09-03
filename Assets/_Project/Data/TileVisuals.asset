@@ -17,3 +17,7 @@ MonoBehaviour:
     prefab: {fileID: 2898533637729284584, guid: 1c21e24346b03464880f9ad29a9a3fa2, type: 3}
   - cellType: 1
     prefab: {fileID: 4209995866936384955, guid: 2f4c6b6d75c0ff545bb9acbf5e28bb43, type: 3}
+  - cellType: 2
+    prefab: {fileID: 2898533637729284584, guid: 188da4fd869f20b458254c2f5e26099a, type: 3}
+  - cellType: 2
+    prefab: {fileID: 2898533637729284584, guid: 188da4fd869f20b458254c2f5e26099a, type: 3}

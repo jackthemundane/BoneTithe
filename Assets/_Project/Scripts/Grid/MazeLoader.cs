@@ -6,7 +6,8 @@ public static class MazeLoader
     private static readonly Dictionary<char, CellType> charMap = new Dictionary<char, CellType>
     {
         { '#', CellType.Wall },
-        { '.', CellType.Floor }
+        { '.', CellType.Floor },
+        { 'E', CellType.Exit }
     };
 
     public static LevelData Load(TextAsset file)
@@ -56,6 +57,11 @@ public static class MazeLoader
             case 'T':
                 maze.SetCellType(cell, CellType.Floor);
                 level.AddTreasure(cell);
+                return;
+            
+             case 'E':
+                maze.SetCellType(cell, CellType.Exit);
+                level.SetExit(cell);
                 return;
         }
 

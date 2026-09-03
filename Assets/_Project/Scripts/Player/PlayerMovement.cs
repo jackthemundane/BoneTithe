@@ -10,11 +10,17 @@ public class PlayerMovement : MonoBehaviour
     private Vector2Int currentCell;
     private Vector2Int targetCell;
     private bool isMoving;
+    private MazeBuilder builder;
+    private Vector2Int exitCell;
 
-    public void Initialize(MazeGrid grid, Vector2Int startCell, TreasureManager treasure)
+    public void Initialize(MazeGrid grid, Vector2Int startCell, TreasureManager treasure,
+                           MazeBuilder mazeBuilder, Vector2Int exit)
     {
         maze = grid;
         treasureManager = treasure;
+        builder = mazeBuilder;
+        exitCell = exit;
+
         currentCell = startCell;
         targetCell = startCell;
         transform.position = maze.GridToWorld(startCell);
@@ -61,8 +67,7 @@ public class PlayerMovement : MonoBehaviour
             currentCell = targetCell;
             isMoving = false;
 
-            if (treasureManager != null && treasureManager.TryCollect(currentCell))
-                Debug.Log($"Collected! {treasureManager.CollectedCount} / {treasureManager.TotalCount}");
+            OnArrive();
         }
     }
 
@@ -77,5 +82,24 @@ public class PlayerMovement : MonoBehaviour
         if (kb.dKey.isPressed) return Vector2Int.right;
 
         return Vector2Int.zero;
+    }
+
+    private void OnArrive()
+    {
+        if (treasureManager != null && treasureManager.TryCollect(currentCell))
+        {
+            Debug.Log($"Collected! {treasureManager.CollectedCount} / {treasureManager.TotalCount}");
+
+            if (treasureManager.CollectedCount >= treasureManager.TotalCount)
+            {
+                maze.SetCellType(exitCell, CellType.ExitOpen);
+                builder.ReplaceTile(exitCell);
+            }
+        }
+
+        if (maze.GetCellType(currentCell) == CellType.ExitOpen)
+        {
+            Debug.Log("Level complete!");
+        }
     }
 }

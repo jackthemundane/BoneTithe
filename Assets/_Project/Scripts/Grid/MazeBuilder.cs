@@ -37,4 +37,14 @@ public class MazeBuilder : MonoBehaviour
 
         tileObjects[cell.x, cell.y] = tile;
     }
+
+    public void ReplaceTile(Vector2Int cell)
+    {
+        GameObject existing = tileObjects[cell.x, cell.y];
+
+        if (existing != null)
+            Destroy(existing);
+
+        SpawnTile(cell);
+    }
 }

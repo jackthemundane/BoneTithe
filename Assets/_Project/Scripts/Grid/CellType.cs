@@ -1,5 +1,7 @@
 public enum CellType
 {
     Floor,
-    Wall
+    Wall,
+    Exit,
+    ExitOpen
 }

@@ -29,7 +29,7 @@ public class GameManager : MonoBehaviour
         GameObject player = Instantiate(playerPrefab, startPosition, Quaternion.identity);
 
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
-        movement.Initialize(level.Grid, startCell, treasureManager);
+        movement.Initialize(level.Grid, startCell, treasureManager, builder, level.ExitCell);
 
         followCamera.Follow = player.transform;
     }
