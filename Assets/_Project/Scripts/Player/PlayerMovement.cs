@@ -4,11 +4,14 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private bool continuousMovement = true;
     
     private Vector2Int currentCell;
     private Vector2Int targetCell;
     private bool isMoving;
     private GameContext context;
+    private Vector2Int currentDirection = Vector2Int.zero;
+    private Vector2Int queuedDirection = Vector2Int.zero;
 
     public void Initialize(GameContext gameContext, Vector2Int startCell)
     {
@@ -31,18 +34,49 @@ public class PlayerMovement : MonoBehaviour
 
     private void TryStartMove()
     {
-        Vector2Int direction = ReadInput();
+        Vector2Int input = ReadInput();
 
-        if (direction == Vector2Int.zero)
+        if (!continuousMovement)
+        {
+            if (input == Vector2Int.zero)
+                return;
+
+            if (TryMove(input))
+                currentDirection = input;
+
+            return;
+        }
+
+        // Continuous: remember the last input as a pending turn
+        if (input != Vector2Int.zero)
+            queuedDirection = input;
+
+        // Prefer the queued turn if it's valid
+        if (queuedDirection != Vector2Int.zero && TryMove(queuedDirection))
+        {
+            currentDirection = queuedDirection;
+            queuedDirection = Vector2Int.zero;
+            return;
+        }
+
+        // Otherwise keep going the way we were
+        if (currentDirection != Vector2Int.zero && TryMove(currentDirection))
             return;
 
+        // Blocked both ways — stop
+        currentDirection = Vector2Int.zero;
+    }
+
+    private bool TryMove(Vector2Int direction)
+    {
         Vector2Int desired = currentCell + direction;
 
         if (!context.Grid.IsWalkable(desired))
-            return;
+            return false;
 
         targetCell = desired;
         isMoving = true;
+        return true;
     }
 
     private void ContinueMove()
