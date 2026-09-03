@@ -11,12 +11,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TreasureManager treasureManager;
 
     private LevelData level;
+    private GameContext context;
 
     void Start()
     {
         level = MazeLoader.Load(levelFile);
         builder.Build(level.Grid);
         treasureManager.Spawn(level);
+
+        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell);
 
         SpawnPlayer();
     }
@@ -29,7 +32,7 @@ public class GameManager : MonoBehaviour
         GameObject player = Instantiate(playerPrefab, startPosition, Quaternion.identity);
 
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
-        movement.Initialize(level.Grid, startCell, treasureManager, builder, level.ExitCell);
+        movement.Initialize(context, startCell);
 
         followCamera.Follow = player.transform;
     }

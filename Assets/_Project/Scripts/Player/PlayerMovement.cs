@@ -4,31 +4,23 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private TreasureManager treasureManager;
-
-    private MazeGrid maze;
+    
     private Vector2Int currentCell;
     private Vector2Int targetCell;
     private bool isMoving;
-    private MazeBuilder builder;
-    private Vector2Int exitCell;
+    private GameContext context;
 
-    public void Initialize(MazeGrid grid, Vector2Int startCell, TreasureManager treasure,
-                           MazeBuilder mazeBuilder, Vector2Int exit)
+    public void Initialize(GameContext gameContext, Vector2Int startCell)
     {
-        maze = grid;
-        treasureManager = treasure;
-        builder = mazeBuilder;
-        exitCell = exit;
-
+        context = gameContext;
         currentCell = startCell;
         targetCell = startCell;
-        transform.position = maze.GridToWorld(startCell);
+        transform.position = context.Grid.GridToWorld(startCell);
     }
 
     void Update()
     {
-        if (maze == null)
+        if (context == null)
             return;
 
         if (isMoving)
@@ -46,7 +38,7 @@ public class PlayerMovement : MonoBehaviour
 
         Vector2Int desired = currentCell + direction;
 
-        if (!maze.IsWalkable(desired))
+        if (!context.Grid.IsWalkable(desired))
             return;
 
         targetCell = desired;
@@ -55,7 +47,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void ContinueMove()
     {
-        Vector3 targetPosition = maze.GridToWorld(targetCell);
+        Vector3 targetPosition = context.Grid.GridToWorld(targetCell);
 
         transform.position = Vector3.MoveTowards(
             transform.position,
@@ -86,18 +78,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnArrive()
     {
-        if (treasureManager != null && treasureManager.TryCollect(currentCell))
+        if (context.Treasure.TryCollect(currentCell))
         {
-            Debug.Log($"Collected! {treasureManager.CollectedCount} / {treasureManager.TotalCount}");
+            Debug.Log($"Collected! {context.Treasure.CollectedCount} / {context.Treasure.TotalCount}");
 
-            if (treasureManager.CollectedCount >= treasureManager.TotalCount)
+            if (context.Treasure.CollectedCount >= context.Treasure.TotalCount)
             {
-                maze.SetCellType(exitCell, CellType.ExitOpen);
-                builder.ReplaceTile(exitCell);
+                context.Grid.SetCellType(context.ExitCell, CellType.ExitOpen);
+                context.Builder.ReplaceTile(context.ExitCell);
             }
         }
 
-        if (maze.GetCellType(currentCell) == CellType.ExitOpen)
+        if (context.Grid.GetCellType(currentCell) == CellType.ExitOpen)
         {
             Debug.Log("Level complete!");
         }
