@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PauseController pauseController;
     [SerializeField] private int startingLives = 3;
     [SerializeField] private float deathPauseDuration = 1.5f;
+    [SerializeField] private int pointsPerTreasure = 100;
 
     private LevelData level;
     private GameContext context;
@@ -40,6 +41,7 @@ public class GameManager : MonoBehaviour
         cryptManager.Initialize(context, level, playerTransform);
 
         context.State.OnPlayerDied += HandlePlayerDied;
+        treasureManager.OnTreasureCollected += HandleTreasureCollected;
 
         gameOverController.Initialize(context);
 
@@ -66,6 +68,8 @@ public class GameManager : MonoBehaviour
     {
         if (context != null)
             context.State.OnPlayerDied -= HandlePlayerDied;
+
+        treasureManager.OnTreasureCollected -= HandleTreasureCollected;
     }
 
     private void HandlePlayerDied()
@@ -86,5 +90,10 @@ public class GameManager : MonoBehaviour
         playerMovement.ResetToStart(level.PlayerStart);
 
         context.State.FinishReset();
+    }
+
+    private void HandleTreasureCollected()
+    {
+        context.State.AddScore(pointsPerTreasure);
     }
 }

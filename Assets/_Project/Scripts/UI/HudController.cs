@@ -5,6 +5,7 @@ public class HudController : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI treasureText;
     [SerializeField] private TextMeshProUGUI livesText;
+    [SerializeField] private TextMeshProUGUI scoreText;
 
     private GameContext context;
 
@@ -13,6 +14,8 @@ public class HudController : MonoBehaviour
         context = gameContext;
         context.Treasure.OnTreasureCollected += Refresh;
         context.State.OnLivesChanged += Refresh;
+        context.State.OnScoreChanged += Refresh;
+
         Refresh();
     }
 
@@ -23,12 +26,16 @@ public class HudController : MonoBehaviour
 
         treasureText.text = $"Treasure: {context.Treasure.CollectedCount} / {context.Treasure.TotalCount}";
         livesText.text = $"Lives: {context.State.Lives}";
+        scoreText.text = $"Score: {context.State.Score}";
     }
 
     void OnDestroy()
     {
         if (context != null)
+        {
             context.Treasure.OnTreasureCollected -= Refresh;
             context.State.OnLivesChanged -= Refresh;
+            context.State.OnScoreChanged -= Refresh;
+        }
     }
 }
