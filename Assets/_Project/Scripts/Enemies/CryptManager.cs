@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class CryptManager : MonoBehaviour
 {
-    [SerializeField] private GameObject zombiePrefab;
+    [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private float spawnInterval = 8f;
-    [SerializeField] private int maxZombiesPerCrypt = 2;
+    [SerializeField] private int maxEnemiesPerCrypt = 2;
 
     private readonly List<Crypt> crypts = new List<Crypt>();
     private GameContext context;
+    private Transform playerTransform;
 
     private static readonly Vector2Int[] Neighbours =
     {
@@ -18,9 +19,10 @@ public class CryptManager : MonoBehaviour
         Vector2Int.right
     };
 
-    public void Initialize(GameContext gameContext, LevelData level)
+    public void Initialize(GameContext gameContext, LevelData level, Transform player)
     {
         context = gameContext;
+        playerTransform = player;
 
         foreach (Vector2Int cell in level.CryptPositions)
             crypts.Add(new Crypt(cell));
@@ -33,7 +35,7 @@ public class CryptManager : MonoBehaviour
 
         foreach (Crypt crypt in crypts)
         {
-            if (crypt.Tick(Time.deltaTime, spawnInterval, maxZombiesPerCrypt))
+            if (crypt.Tick(Time.deltaTime, spawnInterval, maxEnemiesPerCrypt))
                 TrySpawn(crypt);
         }
     }
@@ -46,8 +48,14 @@ public class CryptManager : MonoBehaviour
         {
             Vector2Int neighbour = crypt.Cell + offset;
 
-            if (context.Grid.IsWalkable(neighbour))
-                candidates.Add(neighbour);
+            if (!context.Grid.IsWalkable(neighbour))
+                continue;
+
+            // ── new ── don't spawn onto the player or another enemy
+            if (context.Occupants.Get(neighbour) != OccupantType.None)
+                continue;
+
+            candidates.Add(neighbour);
         }
 
         if (candidates.Count == 0)
@@ -56,8 +64,12 @@ public class CryptManager : MonoBehaviour
         Vector2Int spawnCell = candidates[Random.Range(0, candidates.Count)];
 
         Vector3 position = context.Grid.GridToWorld(spawnCell);
-        GameObject zombie = Instantiate(zombiePrefab, position, Quaternion.identity, transform);
+        GameObject zombie = Instantiate(enemyPrefab, position, Quaternion.identity, transform);
         zombie.name = $"Zombie_{spawnCell.x}_{spawnCell.y}";
+
+        EnemyMovement movement = zombie.GetComponent<EnemyMovement>();
+
+        movement.Initialize(context, spawnCell, playerTransform);
 
         crypt.LivingZombies++;
     }

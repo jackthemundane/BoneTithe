@@ -1951,9 +1951,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4b5f22c6fbd70247b094304de45db84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CryptManager
-  zombiePrefab: {fileID: 5996412295424857398, guid: 8c87b8dd94b5ac14aaa86bb7845bfa81, type: 3}
+  enemyPrefab: {fileID: 5996412295424857398, guid: 8c87b8dd94b5ac14aaa86bb7845bfa81, type: 3}
   spawnInterval: 8
-  maxZombiesPerCrypt: 2
+  maxEnemiesPerCrypt: 2
 --- !u!4 &1266696579
 Transform:
   m_ObjectHideFlags: 0
@@ -2000,6 +2000,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseController
   pausePanel: {fileID: 694720835}
   mainMenuSceneName: MainMenu
+  firstSelectedOnPause: {fileID: 1950248727}
 --- !u!4 &1314509481
 Transform:
   m_ObjectHideFlags: 0
@@ -2267,7 +2268,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.99371064, g: 0.92210627, b: 0.5843518, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1

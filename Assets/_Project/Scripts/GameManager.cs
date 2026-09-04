@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
 
     private LevelData level;
     private GameContext context;
+    private Transform playerTransform;
 
     void Start()
     {
@@ -21,12 +22,14 @@ public class GameManager : MonoBehaviour
         builder.Build(level.Grid);
         treasureManager.Spawn(level);
 
-        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell);
+        OccupantGrid occupants = new OccupantGrid(level.Grid.Width, level.Grid.Height);
+
+        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell, occupants);
 
         hud.Initialize(context);
-        cryptManager.Initialize(context, level);
 
         SpawnPlayer();
+        cryptManager.Initialize(context, level, playerTransform);
     }
 
     private void SpawnPlayer()
@@ -40,5 +43,6 @@ public class GameManager : MonoBehaviour
         movement.Initialize(context, startCell);
 
         followCamera.Follow = player.transform;
+        playerTransform = player.transform;
     }
 }

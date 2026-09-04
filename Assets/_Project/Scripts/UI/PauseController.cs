@@ -1,20 +1,27 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 public class PauseController : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private GameObject firstSelectedOnPause;
 
     private bool isPaused;
 
     void Update()
     {
-        if (Keyboard.current == null)
-            return;
+        bool pausePressed = false;
 
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            pausePressed = true;
+
+        if (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame)
+            pausePressed = true;
+
+        if (pausePressed)
             TogglePause();
     }
 
@@ -24,6 +31,9 @@ public class PauseController : MonoBehaviour
 
         pausePanel.SetActive(isPaused);
         Time.timeScale = isPaused ? 0f : 1f;
+
+        if (isPaused)
+            EventSystem.current.SetSelectedGameObject(firstSelectedOnPause);
     }
 
     public void Resume()
