@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using Unity.Cinemachine;
 
@@ -11,10 +12,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TreasureManager treasureManager;
     [SerializeField] private CryptManager cryptManager;
     [SerializeField] private HudController hud;
+    [SerializeField] private GameOverController gameOverController;
+    [SerializeField] private int startingLives = 3;
+    [SerializeField] private float deathPauseDuration = 1.5f;
 
     private LevelData level;
     private GameContext context;
     private Transform playerTransform;
+    private PlayerMovement playerMovement;
 
     void Start()
     {
@@ -24,12 +29,18 @@ public class GameManager : MonoBehaviour
 
         OccupantGrid occupants = new OccupantGrid(level.Grid.Width, level.Grid.Height);
 
-        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell, occupants);
+        GameState state = new GameState(startingLives);
+
+        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell, occupants, state);
 
         hud.Initialize(context);
 
         SpawnPlayer();
         cryptManager.Initialize(context, level, playerTransform);
+
+        context.State.OnPlayerDied += HandlePlayerDied;
+        
+        gameOverController.Initialize(context);
     }
 
     private void SpawnPlayer()
@@ -42,7 +53,35 @@ public class GameManager : MonoBehaviour
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
         movement.Initialize(context, startCell);
 
+        playerMovement = movement;
+
         followCamera.Follow = player.transform;
         playerTransform = player.transform;
+    }
+
+    void OnDestroy()
+    {
+        if (context != null)
+            context.State.OnPlayerDied -= HandlePlayerDied;
+    }
+
+    private void HandlePlayerDied()
+    {
+        StartCoroutine(DeathSequence());
+    }
+
+    private IEnumerator DeathSequence()
+    {
+        // Freeze everything while the death beat plays
+        Time.timeScale = 0f;
+
+        yield return new WaitForSecondsRealtime(deathPauseDuration);
+
+        Time.timeScale = 1f;
+
+        cryptManager.ResetForRespawn();
+        playerMovement.ResetToStart(level.PlayerStart);
+
+        context.State.FinishReset();
     }
 }

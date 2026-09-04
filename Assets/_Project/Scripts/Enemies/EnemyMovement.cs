@@ -51,6 +51,12 @@ public class EnemyMovement : MonoBehaviour
         // ── new ── another enemy already holds or is entering that cell
         if (!context.Occupants.IsFreeForEnemy(next))
             return;
+        
+        if (context.Occupants.Get(next) == OccupantType.Player)
+        {
+            context.State.LoseLife();
+            return;
+        }
 
         // Reserve the destination before we start moving into it
         context.Occupants.Set(next, OccupantType.Enemy);
@@ -71,7 +77,6 @@ public class EnemyMovement : MonoBehaviour
         if (transform.position == targetPosition)
         {
             context.Occupants.Clear(currentCell);
-
             currentCell = targetCell;
             isMoving = false;
         }
@@ -86,5 +91,14 @@ public class EnemyMovement : MonoBehaviour
             default:
                 return new ChaseTargeting();
         }
+    }
+
+    void OnDestroy()
+    {
+        if (context == null)
+            return;
+
+        context.Occupants.Clear(currentCell);
+        context.Occupants.Clear(targetCell);
     }
 }

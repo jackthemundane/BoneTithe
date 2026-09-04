@@ -21,6 +21,12 @@ public class Crypt
         IsDestroyed = true;
     }
 
+    public void ResetForRespawn()
+    {
+        LivingZombies = 0;
+        spawnTimer = 0f;
+    }
+
     // Returns true when this crypt is ready to spawn
     public bool Tick(float deltaTime, float interval, int maxZombies)
     {

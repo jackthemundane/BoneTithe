@@ -4,7 +4,7 @@ using UnityEngine;
 public class CryptManager : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
-    [SerializeField] private float spawnInterval = 8f;
+    [SerializeField] private float spawnInterval = 3f;
     [SerializeField] private int maxEnemiesPerCrypt = 2;
 
     private readonly List<Crypt> crypts = new List<Crypt>();
@@ -26,6 +26,16 @@ public class CryptManager : MonoBehaviour
 
         foreach (Vector2Int cell in level.CryptPositions)
             crypts.Add(new Crypt(cell));
+    }
+
+    public void ResetForRespawn()
+    {
+        // Remove every spawned enemy
+        for (int i = transform.childCount - 1; i >= 0; i--)
+            Destroy(transform.GetChild(i).gameObject);
+
+        foreach (Crypt crypt in crypts)
+            crypt.ResetForRespawn();
     }
 
     void Update()

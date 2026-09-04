@@ -12,6 +12,7 @@ public class HudController : MonoBehaviour
     {
         context = gameContext;
         context.Treasure.OnTreasureCollected += Refresh;
+        context.State.OnLivesChanged += Refresh;
         Refresh();
     }
 
@@ -21,11 +22,13 @@ public class HudController : MonoBehaviour
             return;
 
         treasureText.text = $"Treasure: {context.Treasure.CollectedCount} / {context.Treasure.TotalCount}";
+        livesText.text = $"Lives: {context.State.Lives}";
     }
 
     void OnDestroy()
     {
         if (context != null)
             context.Treasure.OnTreasureCollected -= Refresh;
+            context.State.OnLivesChanged -= Refresh;
     }
 }

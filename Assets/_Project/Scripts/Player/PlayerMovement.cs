@@ -22,6 +22,22 @@ public class PlayerMovement : MonoBehaviour
         context.Occupants.Set(startCell, OccupantType.Player);
     }
 
+    public void ResetToStart(Vector2Int startCell)
+    {
+        context.Occupants.Clear(currentCell);
+        context.Occupants.Clear(targetCell);
+
+        currentCell = startCell;
+        targetCell = startCell;
+        isMoving = false;
+
+        currentDirection = Vector2Int.zero;
+        queuedDirection = Vector2Int.zero;
+
+        transform.position = context.Grid.GridToWorld(startCell);
+        context.Occupants.Set(startCell, OccupantType.Player);
+    }
+
     void Update()
     {
         if (context == null)
@@ -96,9 +112,9 @@ public class PlayerMovement : MonoBehaviour
             currentCell = targetCell;
             isMoving = false;
 
-            context.Occupants.Set(currentCell, OccupantType.Player);
-
             OnArrive();
+
+            context.Occupants.Set(currentCell, OccupantType.Player);
         }
     }
 
@@ -149,6 +165,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnArrive()
     {
+        if (context.Occupants.Get(currentCell) == OccupantType.Enemy)
+        {
+            context.State.LoseLife();
+            return;
+        }
+
         if (context.Treasure.TryCollect(currentCell))
         {
             Debug.Log($"Collected! {context.Treasure.CollectedCount} / {context.Treasure.TotalCount}");
