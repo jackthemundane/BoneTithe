@@ -10,6 +10,7 @@ public class PauseController : MonoBehaviour
     [SerializeField] private GameObject firstSelectedOnPause;
 
     private bool isPaused;
+    private GameContext context;
 
     void Update()
     {
@@ -25,8 +26,16 @@ public class PauseController : MonoBehaviour
             TogglePause();
     }
 
+    public void Initialize(GameContext gameContext)
+    {
+        context = gameContext;
+    }
+
     public void TogglePause()
     {
+        if (context != null && (context.State.Lives <= 0 || context.State.IsDying))
+            return;
+        
         isPaused = !isPaused;
 
         pausePanel.SetActive(isPaused);

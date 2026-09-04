@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CryptManager cryptManager;
     [SerializeField] private HudController hud;
     [SerializeField] private GameOverController gameOverController;
+    [SerializeField] private PauseController pauseController;
     [SerializeField] private int startingLives = 3;
     [SerializeField] private float deathPauseDuration = 1.5f;
 
@@ -39,8 +40,10 @@ public class GameManager : MonoBehaviour
         cryptManager.Initialize(context, level, playerTransform);
 
         context.State.OnPlayerDied += HandlePlayerDied;
-        
+
         gameOverController.Initialize(context);
+
+        pauseController.Initialize(context);
     }
 
     private void SpawnPlayer()
