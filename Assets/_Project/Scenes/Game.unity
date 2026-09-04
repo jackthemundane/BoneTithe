@@ -1922,6 +1922,53 @@ RectTransform:
   m_AnchoredPosition: {x: 20, y: -70}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0, y: 1}
+--- !u!1 &1266696577
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1266696579}
+  - component: {fileID: 1266696578}
+  m_Layer: 0
+  m_Name: Crypts
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1266696578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1266696577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4b5f22c6fbd70247b094304de45db84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CryptManager
+  zombiePrefab: {fileID: 5996412295424857398, guid: 8c87b8dd94b5ac14aaa86bb7845bfa81, type: 3}
+  spawnInterval: 8
+  maxZombiesPerCrypt: 2
+--- !u!4 &1266696579
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1266696577}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1314509479
 GameObject:
   m_ObjectHideFlags: 0
@@ -2003,6 +2050,7 @@ MonoBehaviour:
   playerStartCell: {x: 1, y: 1}
   followCamera: {fileID: 385905765}
   treasureManager: {fileID: 155213556}
+  cryptManager: {fileID: 1266696578}
   hud: {fileID: 1126387229}
 --- !u!4 &1609037257
 Transform:
@@ -2304,3 +2352,4 @@ SceneRoots:
   - {fileID: 66628507}
   - {fileID: 1314509481}
   - {fileID: 1126387230}
+  - {fileID: 1266696579}

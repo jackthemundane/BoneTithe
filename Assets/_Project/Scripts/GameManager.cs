@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Vector2Int playerStartCell = new Vector2Int(1, 1);
     [SerializeField] private CinemachineCamera followCamera;
     [SerializeField] private TreasureManager treasureManager;
+    [SerializeField] private CryptManager cryptManager;
     [SerializeField] private HudController hud;
 
     private LevelData level;
@@ -23,6 +24,7 @@ public class GameManager : MonoBehaviour
         context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell);
 
         hud.Initialize(context);
+        cryptManager.Initialize(context, level);
 
         SpawnPlayer();
     }

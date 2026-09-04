@@ -8,11 +8,14 @@ public class LevelData
     public MazeGrid Grid { get; private set; }
     public Vector2Int PlayerStart { get; private set; }
     public List<Vector2Int> TreasurePositions { get; private set; }
+    public List<Vector2Int> CryptPositions { get; private set; }
 
     public LevelData(MazeGrid grid)
     {
         Grid = grid;
         TreasurePositions = new List<Vector2Int>();
+        CryptPositions = new List<Vector2Int>();
+        
         PlayerStart = Vector2Int.one;
     }
 
@@ -24,6 +27,11 @@ public class LevelData
     public void AddTreasure(Vector2Int cell)
     {
         TreasurePositions.Add(cell);
+    }
+
+    public void AddCrypt(Vector2Int cell)
+    {
+        CryptPositions.Add(cell);
     }
 
     public void SetExit(Vector2Int cell)

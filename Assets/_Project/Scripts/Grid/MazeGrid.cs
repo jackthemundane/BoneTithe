@@ -44,15 +44,16 @@ public class MazeGrid
 
     public bool IsWalkable(Vector2Int cell)
     {
-        CellType type = GetCellType(cell);
-
-        if (type == CellType.Wall)
-            return false;
-
-        if (type == CellType.Exit)
-            return ExitUnlocked;
-
-        return true;
+        switch (GetCellType(cell))
+        {
+            case CellType.Wall:
+            case CellType.Crypt:
+            case CellType.Rubble:
+            case CellType.Exit:
+                return false;
+            default:
+                return true;
+        }
     }
 
     public Vector3 GridToWorld(Vector2Int cell)

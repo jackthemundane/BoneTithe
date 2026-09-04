@@ -3,6 +3,7 @@ using UnityEngine;
 
 public static class MazeLoader
 {
+
     private static readonly Dictionary<char, CellType> charMap = new Dictionary<char, CellType>
     {
         { '#', CellType.Wall },
@@ -62,6 +63,11 @@ public static class MazeLoader
              case 'E':
                 maze.SetCellType(cell, CellType.Exit);
                 level.SetExit(cell);
+                return;
+            
+            case 'C':
+                maze.SetCellType(cell, CellType.Crypt);
+                level.AddCrypt(cell);
                 return;
         }
 
