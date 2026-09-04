@@ -6,10 +6,13 @@ public class GameState
     public event Action OnPlayerDied;
     public event Action OnGameOver;
     public event Action OnScoreChanged;
+    public int Score => bankedScore + levelScore;
 
     public int Lives { get; private set; }
     public bool IsDying { get; private set; }
-    public int Score { get; private set; }
+
+    private int bankedScore;
+    private int levelScore;
 
     public GameState(int startingLives)
     {
@@ -25,6 +28,7 @@ public class GameState
         IsDying = true;
 
         Lives--;
+        ForfeitLevelScore();
         OnLivesChanged?.Invoke();
 
         if (Lives <= 0)
@@ -35,7 +39,20 @@ public class GameState
 
     public void AddScore(int amount)
     {
-        Score += amount;
+        levelScore += amount;
+        OnScoreChanged?.Invoke();
+    }
+
+    public void ForfeitLevelScore()
+    {
+        levelScore = 0;
+        OnScoreChanged?.Invoke();
+    }
+
+    public void BankLevelScore()
+    {
+        bankedScore += levelScore;
+        levelScore = 0;
         OnScoreChanged?.Invoke();
     }
 
