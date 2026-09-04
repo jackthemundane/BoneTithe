@@ -6,6 +6,7 @@ public class GameState
     public event Action OnPlayerDied;
     public event Action OnGameOver;
     public event Action OnScoreChanged;
+    public event Action OnLevelComplete;
     public int Score => bankedScore + levelScore;
 
     public int Lives { get; private set; }
@@ -54,6 +55,12 @@ public class GameState
         bankedScore += levelScore;
         levelScore = 0;
         OnScoreChanged?.Invoke();
+    }
+
+    public void CompleteLevel()
+    {
+        BankLevelScore();
+        OnLevelComplete?.Invoke();
     }
 
     public void FinishReset()

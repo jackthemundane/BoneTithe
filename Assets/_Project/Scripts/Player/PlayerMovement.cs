@@ -184,7 +184,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (context.Grid.GetCellType(currentCell) == CellType.ExitOpen)
         {
-            Debug.Log("Level complete!");
+            context.State.CompleteLevel();
         }
     }
 }

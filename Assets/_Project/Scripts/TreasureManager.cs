@@ -27,6 +27,17 @@ public class TreasureManager : MonoBehaviour
         TotalCount = treasures.Count;
     }
 
+    public void Clear()
+    {
+        for (int i = transform.childCount - 1; i >= 0; i--)
+            Destroy(transform.GetChild(i).gameObject);
+
+        treasures.Clear();
+
+        TotalCount = 0;
+        CollectedCount = 0;
+    }
+
     public bool TryCollect(Vector2Int cell)
     {
         if (!treasures.TryGetValue(cell, out GameObject treasure))

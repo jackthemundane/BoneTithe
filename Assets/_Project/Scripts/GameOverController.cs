@@ -16,10 +16,17 @@ public class GameOverController : MonoBehaviour
         context.State.OnGameOver += Show;
     }
 
+    public void Unsubscribe()
+    {
+        if (context == null)
+            return;
+
+        context.State.OnGameOver -= Show;
+    }
+
     void OnDestroy()
     {
-        if (context != null)
-            context.State.OnGameOver -= Show;
+        Unsubscribe();
     }
 
     private void Show()

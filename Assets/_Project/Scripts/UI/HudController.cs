@@ -29,13 +29,18 @@ public class HudController : MonoBehaviour
         scoreText.text = $"Score: {context.State.Score}";
     }
 
+    public void Unsubscribe()
+    {
+        if (context == null)
+            return;
+
+        context.Treasure.OnTreasureCollected -= Refresh;
+        context.State.OnLivesChanged -= Refresh;
+        context.State.OnScoreChanged -= Refresh;
+    }
+
     void OnDestroy()
     {
-        if (context != null)
-        {
-            context.Treasure.OnTreasureCollected -= Refresh;
-            context.State.OnLivesChanged -= Refresh;
-            context.State.OnScoreChanged -= Refresh;
-        }
+        Unsubscribe();
     }
 }

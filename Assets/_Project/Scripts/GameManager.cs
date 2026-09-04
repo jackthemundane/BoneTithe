@@ -4,7 +4,7 @@ using Unity.Cinemachine;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private TextAsset levelFile;
+    [SerializeField] private TextAsset[] levelFiles;
     [SerializeField] private MazeBuilder builder;
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Vector2Int playerStartCell = new Vector2Int(1, 1);
@@ -22,34 +22,79 @@ public class GameManager : MonoBehaviour
     private GameContext context;
     private Transform playerTransform;
     private PlayerMovement playerMovement;
+    private int currentLevelIndex;
+    private GameState gameState;
 
     void Start()
     {
-        level = MazeLoader.Load(levelFile);
+        gameState = new GameState(startingLives);
+        gameState.OnPlayerDied += HandlePlayerDied;
+        gameState.OnLevelComplete += HandleLevelComplete;
+
+        LoadLevel(0);
+    }
+
+    private void UnsubscribeFromLevel()
+    {
+        if (context == null)
+            return;
+
+        treasureManager.OnTreasureCollected -= HandleTreasureCollected;
+
+        hud.Unsubscribe();
+        gameOverController.Unsubscribe();
+    }
+
+    private void LoadLevel(int index)
+    {
+        UnsubscribeFromLevel();
+
+        currentLevelIndex = index;
+
+        builder.Clear();
+        treasureManager.Clear();
+        cryptManager.Clear();
+
+        level = MazeLoader.Load(levelFiles[index]);
+
         builder.Build(level.Grid);
         treasureManager.Spawn(level);
 
         OccupantGrid occupants = new OccupantGrid(level.Grid.Width, level.Grid.Height);
 
-        GameState state = new GameState(startingLives);
-
-        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell, occupants, state);
+        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell, occupants, gameState);
 
         hud.Initialize(context);
+        gameOverController.Initialize(context);
+        pauseController.Initialize(context);
 
         SpawnPlayer();
+
         cryptManager.Initialize(context, level, playerTransform);
 
-        context.State.OnPlayerDied += HandlePlayerDied;
         treasureManager.OnTreasureCollected += HandleTreasureCollected;
+    }
 
-        gameOverController.Initialize(context);
+    private void HandleLevelComplete()
+    {
+        int next = currentLevelIndex + 1;
 
-        pauseController.Initialize(context);
+        if (next >= levelFiles.Length)
+        {
+            Debug.Log("All levels complete.");
+            return;
+        }
+
+        LoadLevel(next);
     }
 
     private void SpawnPlayer()
     {
+        if (playerTransform != null)
+        {
+            Destroy(playerTransform.gameObject);
+        }
+
         Vector2Int startCell = level.PlayerStart;
         Vector3 startPosition = level.Grid.GridToWorld(startCell);
 
@@ -66,8 +111,11 @@ public class GameManager : MonoBehaviour
 
     void OnDestroy()
     {
-        if (context != null)
-            context.State.OnPlayerDied -= HandlePlayerDied;
+        if (gameState != null)
+        {
+            gameState.OnPlayerDied -= HandlePlayerDied;
+            gameState.OnLevelComplete -= HandleLevelComplete;
+        }
 
         treasureManager.OnTreasureCollected -= HandleTreasureCollected;
     }
