@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private bool continuousMovement = true;
+    [SerializeField] private float turnSpeed = 720f;
     
     private Vector2Int currentCell;
     private Vector2Int targetCell;
@@ -12,6 +13,12 @@ public class PlayerMovement : MonoBehaviour
     private GameContext context;
     private Vector2Int currentDirection = Vector2Int.zero;
     private Vector2Int queuedDirection = Vector2Int.zero;
+    private Animator animator;
+
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     public void Initialize(GameContext gameContext, Vector2Int startCell)
     {
@@ -47,6 +54,11 @@ public class PlayerMovement : MonoBehaviour
             ContinueMove();
         else
             TryStartMove();
+        
+        FaceMoveDirection();
+
+        if (animator != null)
+            animator.SetFloat("Speed", isMoving ? 1f : 0f);
     }
 
     private void TryStartMove()
@@ -116,6 +128,22 @@ public class PlayerMovement : MonoBehaviour
 
             context.Occupants.Set(currentCell, OccupantType.Player);
         }
+    }
+
+    private void FaceMoveDirection()
+    {
+        if (currentDirection == Vector2Int.zero)
+            return;
+
+        // Grid y maps to world z
+        Vector3 look = new Vector3(currentDirection.x, 0f, currentDirection.y);
+
+        Quaternion targetRotation = Quaternion.LookRotation(look);
+
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            targetRotation,
+            turnSpeed * Time.deltaTime);
     }
 
     private Vector2Int ReadInput()
