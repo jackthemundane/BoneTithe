@@ -8,26 +8,25 @@ public class TileVisuals : ScriptableObject
     public struct TileEntry
     {
         public CellType cellType;
-        public GameObject prefab;
+        public GameObject[] prefabs;
     }
 
     [SerializeField] private TileEntry[] entries;
-
-    private Dictionary<CellType, GameObject> lookup;
+    private Dictionary<CellType, GameObject[]> lookup;
 
     public void Initialize()
     {
-        lookup = new Dictionary<CellType, GameObject>();
+        lookup = new Dictionary<CellType, GameObject[]>();
 
         foreach (TileEntry entry in entries)
         {
-            if (entry.prefab == null)
+            if (entry.prefabs == null || entry.prefabs.Length == 0)
             {
-                Debug.LogWarning($"No prefab assigned for {entry.cellType}");
+                Debug.LogWarning($"No prefabs assigned for {entry.cellType}");
                 continue;
             }
 
-            lookup[entry.cellType] = entry.prefab;
+            lookup[entry.cellType] = entry.prefabs;
         }
     }
 
@@ -39,10 +38,12 @@ public class TileVisuals : ScriptableObject
             return null;
         }
 
-        if (lookup.TryGetValue(type, out GameObject prefab))
-            return prefab;
+        if (!lookup.TryGetValue(type, out GameObject[] options))
+        {
+            Debug.LogWarning($"No prefab mapped for {type}");
+            return null;
+        }
 
-        Debug.LogWarning($"No prefab mapped for {type}");
-        return null;
+        return options[Random.Range(0, options.Length)];
     }
 }

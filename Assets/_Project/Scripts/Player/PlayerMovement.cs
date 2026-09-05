@@ -52,13 +52,14 @@ public class PlayerMovement : MonoBehaviour
 
         if (isMoving)
             ContinueMove();
-        else
+
+        if (!isMoving)
             TryStartMove();
         
         FaceMoveDirection();
 
         if (animator != null)
-            animator.SetFloat("Speed", isMoving ? 1f : 0f);
+            animator.SetFloat("Speed", isMoving ? 1f : 0f, 0.05f, Time.deltaTime);
     }
 
     private void TryStartMove()
@@ -201,8 +202,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (context.Treasure.TryCollect(currentCell))
         {
-            Debug.Log($"Collected! {context.Treasure.CollectedCount} / {context.Treasure.TotalCount}");
-
             if (context.Treasure.CollectedCount >= context.Treasure.TotalCount)
             {
                 context.Grid.SetCellType(context.ExitCell, CellType.ExitOpen);

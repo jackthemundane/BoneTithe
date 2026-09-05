@@ -14,14 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TileVisuals
   entries:
   - cellType: 0
-    prefab: {fileID: 2898533637729284584, guid: 1c21e24346b03464880f9ad29a9a3fa2, type: 3}
+    prefabs:
+    - {fileID: 8338934685036063428, guid: 1591c22a3e62195418513b03ca8040fe, type: 3}
   - cellType: 1
-    prefab: {fileID: 4209995866936384955, guid: 2f4c6b6d75c0ff545bb9acbf5e28bb43, type: 3}
+    prefabs:
+    - {fileID: 1988510504241157277, guid: 56ee63701fe4d8349b5006b2be2ba36c, type: 3}
+    - {fileID: 8639955321039104539, guid: 82d3d3bbf47cfec4e9b1765963d8c990, type: 3}
+    - {fileID: 9178076435845859608, guid: b27aa856723b8d24a9a93168df461933, type: 3}
+    - {fileID: 3444457314505403967, guid: dd96f56e628103b42a37a3297aae26b6, type: 3}
+    - {fileID: 6716084320798311467, guid: 433671545bbf74e4d8a48802c65d8f16, type: 3}
+    - {fileID: 8431078682606094215, guid: 896aa6279afc1e54d9da18affdb93a49, type: 3}
+    - {fileID: 8665678379028024817, guid: 038a318b9e516fa4a99b076696a2866f, type: 3}
+    - {fileID: 7015034969612197653, guid: 51ffef6dc66a8f747a15668983c35a84, type: 3}
   - cellType: 2
-    prefab: {fileID: 2898533637729284584, guid: 188da4fd869f20b458254c2f5e26099a, type: 3}
+    prefabs:
+    - {fileID: 2898533637729284584, guid: 188da4fd869f20b458254c2f5e26099a, type: 3}
   - cellType: 3
-    prefab: {fileID: 2898533637729284584, guid: 0abe2cb488d7184458114fb7128a424f, type: 3}
+    prefabs:
+    - {fileID: 2898533637729284584, guid: 0abe2cb488d7184458114fb7128a424f, type: 3}
   - cellType: 4
-    prefab: {fileID: 4209995866936384955, guid: 71f371c8c0d0fe143a6626ce62f16bfd, type: 3}
+    prefabs:
+    - {fileID: 4209995866936384955, guid: 71f371c8c0d0fe143a6626ce62f16bfd, type: 3}
   - cellType: 5
-    prefab: {fileID: 2898533637729284584, guid: 0abe2cb488d7184458114fb7128a424f, type: 3}
+    prefabs:
+    - {fileID: 5194287306776974710, guid: d71d0c371416a7a409ea2317820636bf, type: 3}
