@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/FNG_Splash.unity
+    guid: 0da5295b6f5f62e409ff223e024fd165
+  - enabled: 1
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: 7e2b01e8da390a74c8dc642606023e92
   - enabled: 1
