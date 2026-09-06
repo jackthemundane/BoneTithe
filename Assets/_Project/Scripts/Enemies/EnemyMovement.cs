@@ -5,6 +5,8 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 3.5f;
     [SerializeField] private EnemyBehaviour behaviour = EnemyBehaviour.Chase;
     [SerializeField] private float turnSpeed = 360f;
+    [SerializeField] private float pauseChance = 0.4f;
+    [SerializeField] private Vector2 pauseDuration = new Vector2(0.3f, 0.8f);
 
     private GameContext context;
     private Transform target;
@@ -13,6 +15,7 @@ public class EnemyMovement : MonoBehaviour
     private Vector2Int currentCell;
     private Vector2Int targetCell;
     private bool isMoving;
+    private float pauseTimer;
 
     public void Initialize(GameContext gameContext, Vector2Int startCell, Transform chaseTarget)
     {
@@ -39,9 +42,17 @@ public class EnemyMovement : MonoBehaviour
             return;
 
         if (isMoving)
+        {
             ContinueMove();
+        }
+        else if (pauseTimer > 0f)
+        {
+            pauseTimer -= Time.deltaTime;
+        }
         else
+        {
             ChooseNextCell();
+        }
 
         FaceStepDirection();
 
@@ -89,6 +100,16 @@ public class EnemyMovement : MonoBehaviour
             context.Occupants.Clear(currentCell);
             currentCell = targetCell;
             isMoving = false;
+        }
+
+        if (transform.position == targetPosition)
+        {
+            context.Occupants.Clear(currentCell);
+            currentCell = targetCell;
+            isMoving = false;
+
+            if (Random.value < pauseChance)
+                pauseTimer = Random.Range(pauseDuration.x, pauseDuration.y);
         }
     }
 
