@@ -34,7 +34,7 @@ MonoBehaviour:
     - {fileID: 2898533637729284584, guid: 0abe2cb488d7184458114fb7128a424f, type: 3}
   - cellType: 4
     prefabs:
-    - {fileID: 4209995866936384955, guid: 71f371c8c0d0fe143a6626ce62f16bfd, type: 3}
+    - {fileID: 1530855447548038665, guid: 71f371c8c0d0fe143a6626ce62f16bfd, type: 3}
   - cellType: 5
     prefabs:
     - {fileID: 5194287306776974710, guid: d71d0c371416a7a409ea2317820636bf, type: 3}

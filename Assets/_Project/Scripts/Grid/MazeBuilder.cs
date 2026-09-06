@@ -7,6 +7,14 @@ public class MazeBuilder : MonoBehaviour
     private GameObject[,] tileObjects;
     private MazeGrid maze;
 
+    private static readonly Vector2Int[] Neighbours =
+{
+    Vector2Int.up,
+    Vector2Int.down,
+    Vector2Int.left,
+    Vector2Int.right
+};
+
     public void Build(MazeGrid grid)
     {
         maze = grid;
@@ -40,10 +48,29 @@ public class MazeBuilder : MonoBehaviour
             return;
 
         Vector3 position = maze.GridToWorld(cell);
-        GameObject tile = Instantiate(prefab, position, Quaternion.identity, transform);
+        Quaternion rotation = GetTileRotation(cell, type);
+        GameObject tile = Instantiate(prefab, position, rotation, transform);
         tile.name = $"Tile_{cell.x}_{cell.y}";
 
         tileObjects[cell.x, cell.y] = tile;
+    }
+
+    private Quaternion GetTileRotation(Vector2Int cell, CellType type)
+    {
+        if (type != CellType.Crypt)
+            return Quaternion.identity;
+
+        foreach (Vector2Int offset in Neighbours)
+        {
+            if (!maze.IsWalkable(cell + offset))
+                continue;
+
+            // Grid y maps to world z
+            Vector3 look = new Vector3(offset.x, 0f, offset.y);
+            return Quaternion.LookRotation(look);
+        }
+
+        return Quaternion.identity;
     }
 
     public void ReplaceTile(Vector2Int cell)
