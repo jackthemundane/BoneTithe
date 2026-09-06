@@ -4,11 +4,12 @@ public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 3.5f;
     [SerializeField] private EnemyBehaviour behaviour = EnemyBehaviour.Chase;
+    [SerializeField] private float turnSpeed = 360f;
 
     private GameContext context;
     private Transform target;
     private ITargetingStrategy targeting;
-
+    private Animator animator;
     private Vector2Int currentCell;
     private Vector2Int targetCell;
     private bool isMoving;
@@ -27,6 +28,10 @@ public class EnemyMovement : MonoBehaviour
         context.Occupants.Set(startCell, OccupantType.Enemy);
     }
 
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     void Update()
     {
@@ -37,6 +42,11 @@ public class EnemyMovement : MonoBehaviour
             ContinueMove();
         else
             ChooseNextCell();
+
+        FaceStepDirection();
+
+        if (animator != null)
+            animator.SetFloat("Speed", isMoving ? 1f : 0f);
     }
 
     private void ChooseNextCell()
@@ -51,7 +61,7 @@ public class EnemyMovement : MonoBehaviour
         // ── new ── another enemy already holds or is entering that cell
         if (!context.Occupants.IsFreeForEnemy(next))
             return;
-        
+
         if (context.Occupants.Get(next) == OccupantType.Player)
         {
             context.State.LoseLife();
@@ -100,5 +110,23 @@ public class EnemyMovement : MonoBehaviour
 
         context.Occupants.Clear(currentCell);
         context.Occupants.Clear(targetCell);
+    }
+
+    private void FaceStepDirection()
+    {
+        Vector2Int step = targetCell - currentCell;
+
+        if (step == Vector2Int.zero)
+            return;
+
+        // Grid y maps to world z
+        Vector3 look = new Vector3(step.x, 0f, step.y);
+
+        Quaternion targetRotation = Quaternion.LookRotation(look);
+
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            targetRotation,
+            turnSpeed * Time.deltaTime);
     }
 }
