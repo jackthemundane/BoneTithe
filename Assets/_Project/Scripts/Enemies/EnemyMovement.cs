@@ -7,6 +7,9 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float turnSpeed = 360f;
     [SerializeField] private float pauseChance = 0.4f;
     [SerializeField] private Vector2 pauseDuration = new Vector2(0.3f, 0.8f);
+    [SerializeField] private float chaseSpeed = 4f;
+    [SerializeField] private float sightRange = 5f;
+    [SerializeField] private float loseSightRange = 7f;
 
     private GameContext context;
     private Transform target;
@@ -16,6 +19,8 @@ public class EnemyMovement : MonoBehaviour
     private Vector2Int targetCell;
     private bool isMoving;
     private float pauseTimer;
+    private bool isChasing;
+    private ITargetingStrategy chaseStrategy;
 
     public void Initialize(GameContext gameContext, Vector2Int startCell, Transform chaseTarget)
     {
@@ -23,6 +28,7 @@ public class EnemyMovement : MonoBehaviour
         target = chaseTarget;
 
         targeting = CreateStrategy(behaviour);
+        chaseStrategy = new ChaseTargeting();
 
         currentCell = startCell;
         targetCell = startCell;
@@ -41,6 +47,8 @@ public class EnemyMovement : MonoBehaviour
         if (context == null || target == null)
             return;
 
+        UpdateChaseState();
+
         if (isMoving)
         {
             ContinueMove();
@@ -57,14 +65,19 @@ public class EnemyMovement : MonoBehaviour
         FaceStepDirection();
 
         if (animator != null)
+        {
             animator.SetFloat("Speed", isMoving ? 1f : 0f);
+            animator.SetBool("Chasing", isChasing);
+        }
     }
 
     private void ChooseNextCell()
     {
         Vector2Int playerCell = context.Grid.WorldToGrid(target.position);
 
-        Vector2Int next = targeting.ChooseNextCell(currentCell, playerCell, context);
+        ITargetingStrategy active = isChasing ? chaseStrategy : targeting;
+
+        Vector2Int next = active.ChooseNextCell(currentCell, playerCell, context);
 
         if (next == currentCell)
             return;
@@ -86,14 +99,31 @@ public class EnemyMovement : MonoBehaviour
         isMoving = true;
     }
 
+    private void UpdateChaseState()
+    {
+        Vector2Int playerCell = context.Grid.WorldToGrid(target.position);
+        float distance = Vector2Int.Distance(currentCell, playerCell);
+
+        if (isChasing)
+        {
+            // Already chasing — only give up beyond the wider range
+            if (distance > loseSightRange)
+                isChasing = false;
+        }
+        else
+        {
+            if (distance <= sightRange)
+                isChasing = true;
+        }
+    }
+
     private void ContinueMove()
     {
         Vector3 targetPosition = context.Grid.GridToWorld(targetCell);
 
-        transform.position = Vector3.MoveTowards(
-            transform.position,
-            targetPosition,
-            moveSpeed * Time.deltaTime);
+        float speed = isChasing ? chaseSpeed : moveSpeed;
+
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
 
         if (transform.position == targetPosition)
         {
@@ -108,7 +138,7 @@ public class EnemyMovement : MonoBehaviour
             currentCell = targetCell;
             isMoving = false;
 
-            if (Random.value < pauseChance)
+            if (!isChasing && Random.value < pauseChance)
                 pauseTimer = Random.Range(pauseDuration.x, pauseDuration.y);
         }
     }

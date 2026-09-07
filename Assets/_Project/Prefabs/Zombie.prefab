@@ -80,9 +80,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20e8a2cd855c1904f9d50264e8e2e24a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  moveSpeed: 2
+  moveSpeed: 1
   behaviour: 0
   turnSpeed: 360
+  pauseChance: 0.4
+  pauseDuration: {x: 0.3, y: 0.8}
+  chaseSpeed: 3
+  sightRange: 3
+  loseSightRange: 5
 --- !u!95 &2627096517403769266
 Animator:
   serializedVersion: 7
