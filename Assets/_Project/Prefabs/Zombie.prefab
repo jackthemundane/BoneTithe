@@ -88,6 +88,7 @@ MonoBehaviour:
   chaseSpeed: 3
   sightRange: 3
   loseSightRange: 5
+  contactRadius: 0.5
 --- !u!95 &2627096517403769266
 Animator:
   serializedVersion: 7

@@ -6,7 +6,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private bool continuousMovement = true;
     [SerializeField] private float turnSpeed = 720f;
-    
+
     private Vector2Int currentCell;
     private Vector2Int targetCell;
     private bool isMoving;
@@ -55,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (!isMoving)
             TryStartMove();
-        
+
         FaceMoveDirection();
 
         if (animator != null)
@@ -194,12 +194,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnArrive()
     {
-        if (context.Occupants.Get(currentCell) == OccupantType.Enemy)
-        {
-            context.State.LoseLife();
-            return;
-        }
-
         if (context.Treasure.TryCollect(currentCell))
         {
             if (context.Treasure.CollectedCount >= context.Treasure.TotalCount)

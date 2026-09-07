@@ -10,6 +10,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float chaseSpeed = 4f;
     [SerializeField] private float sightRange = 5f;
     [SerializeField] private float loseSightRange = 7f;
+    [SerializeField] private float contactRadius = 0.6f;
 
     private GameContext context;
     private Transform target;
@@ -48,6 +49,7 @@ public class EnemyMovement : MonoBehaviour
             return;
 
         UpdateChaseState();
+        CheckContact();
 
         if (isMoving)
         {
@@ -86,12 +88,6 @@ public class EnemyMovement : MonoBehaviour
         if (!context.Occupants.IsFreeForEnemy(next))
             return;
 
-        if (context.Occupants.Get(next) == OccupantType.Player)
-        {
-            context.State.LoseLife();
-            return;
-        }
-
         // Reserve the destination before we start moving into it
         context.Occupants.Set(next, OccupantType.Enemy);
 
@@ -115,6 +111,17 @@ public class EnemyMovement : MonoBehaviour
             if (distance <= sightRange)
                 isChasing = true;
         }
+    }
+
+    private void CheckContact()
+    {
+        if (context.State.IsDying)
+            return;
+
+        float distance = Vector3.Distance(transform.position, target.position);
+
+        if (distance <= contactRadius)
+            context.State.LoseLife();
     }
 
     private void ContinueMove()
