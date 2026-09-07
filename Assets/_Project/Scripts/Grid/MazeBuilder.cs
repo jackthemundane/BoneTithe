@@ -3,6 +3,10 @@ using UnityEngine;
 public class MazeBuilder : MonoBehaviour
 {
     [SerializeField] private TileVisuals tileVisuals;
+    [SerializeField] private GameObject fencePrefab;
+    [SerializeField] private GameObject fenceCornerPrefab;
+    [SerializeField] private GameObject gateClosedPrefab;
+    [SerializeField] private GameObject gateOpenPrefab;
 
     private GameObject[,] tileObjects;
     private MazeGrid maze;
@@ -42,17 +46,64 @@ public class MazeBuilder : MonoBehaviour
     private void SpawnTile(Vector2Int cell)
     {
         CellType type = maze.GetCellType(cell);
-        GameObject prefab = tileVisuals.GetPrefab(type);
+
+        GameObject prefab;
+        Quaternion rotation;
+
+        if (IsPerimeter(cell))
+        {
+            prefab = GetPerimeterPrefab(cell, out rotation);
+        }
+        else
+        {
+            prefab = tileVisuals.GetPrefab(type);
+            rotation = GetTileRotation(cell, type);
+        }
 
         if (prefab == null)
             return;
 
         Vector3 position = maze.GridToWorld(cell);
-        Quaternion rotation = GetTileRotation(cell, type);
         GameObject tile = Instantiate(prefab, position, rotation, transform);
         tile.name = $"Tile_{cell.x}_{cell.y}";
 
         tileObjects[cell.x, cell.y] = tile;
+    }
+
+    private bool IsPerimeter(Vector2Int cell)
+    {
+        return cell.x == 0
+            || cell.y == 0
+            || cell.x == maze.Width - 1
+            || cell.y == maze.Height - 1;
+    }
+
+    private GameObject GetPerimeterPrefab(Vector2Int cell, out Quaternion rotation)
+    {
+        bool west = cell.x == 0;
+        bool east = cell.x == maze.Width - 1;
+        bool south = cell.y == 0;
+        bool north = cell.y == maze.Height - 1;
+
+        // Corners first — the model closes the SW corner at rotation 0
+        if (west && south) { rotation = Quaternion.Euler(0f, 90f, 0f); return fenceCornerPrefab; }
+        if (west && north) { rotation = Quaternion.Euler(0f, 180f, 0f); return fenceCornerPrefab; }
+        if (east && north) { rotation = Quaternion.Euler(0f, -90f, 0f); return fenceCornerPrefab; }
+        if (east && south) { rotation = Quaternion.Euler(0f, 0f, 0f); return fenceCornerPrefab; }
+
+        // Gate replaces the exit — model runs along the south edge at rotation 0
+        bool isExit = maze.GetCellType(cell) == CellType.Exit
+                   || maze.GetCellType(cell) == CellType.ExitOpen;
+
+        if (isExit)
+        {
+            rotation = GetEdgeRotation(west, east, south, north, 0f);
+            return maze.GetCellType(cell) == CellType.ExitOpen ? gateOpenPrefab : gateClosedPrefab;
+        }
+
+        // Straight fence — model runs along the west edge at rotation 0
+        rotation = GetEdgeRotation(west, east, south, north, 270f);
+        return fencePrefab;
     }
 
     private Quaternion GetTileRotation(Vector2Int cell, CellType type)
@@ -81,5 +132,17 @@ public class MazeBuilder : MonoBehaviour
             Destroy(existing);
 
         SpawnTile(cell);
+    }
+
+    private Quaternion GetEdgeRotation(bool west, bool east, bool south, bool north, float southOffset)
+    {
+        float y;
+
+        if (south) y = 0f;
+        else if (east) y = 270f;
+        else if (north) y = 180f;
+        else y = 90f;
+
+        return Quaternion.Euler(0f, y + southOffset, 0f);
     }
 }

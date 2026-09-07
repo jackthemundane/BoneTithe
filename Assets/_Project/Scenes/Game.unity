@@ -228,6 +228,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MazeBuilder
   tileVisuals: {fileID: 11400000, guid: 5d8d0dbb2b952f6489005a5ff916aac3, type: 2}
+  fencePrefab: {fileID: 8011564729202880706, guid: a2144c18fb0f27b4da147c0b4e5a39ae, type: 3}
+  fenceCornerPrefab: {fileID: 9106146469710084145, guid: 6e2b673fd370025439b5802e430add00, type: 3}
+  gateClosedPrefab: {fileID: 2094631336390276636, guid: e7381219293c6e344b4866e2f378b173, type: 3}
+  gateOpenPrefab: {fileID: 2677128577971924433, guid: cb06203902dd12b4b850b3deaca18965, type: 3}
 --- !u!4 &67190003
 Transform:
   m_ObjectHideFlags: 0
@@ -1949,7 +1953,7 @@ Transform:
   m_GameObject: {fileID: 560676556}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 10, y: 14, z: 7}
+  m_LocalPosition: {x: 10, y: 20, z: 7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
