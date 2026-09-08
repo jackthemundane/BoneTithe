@@ -18,7 +18,7 @@ public class TreasureManager : MonoBehaviour
         foreach (Vector2Int cell in level.TreasurePositions)
         {
             Vector3 position = level.Grid.GridToWorld(cell) + Vector3.up * 0.5f;
-            GameObject treasure = Instantiate(treasurePrefab, position, Quaternion.identity, transform);
+            GameObject treasure = Instantiate(treasurePrefab, position, treasurePrefab.transform.rotation, transform);
             treasure.name = $"Treasure_{cell.x}_{cell.y}";
 
             treasures[cell] = treasure;
@@ -48,7 +48,7 @@ public class TreasureManager : MonoBehaviour
         CollectedCount++;
 
         OnTreasureCollected?.Invoke();
-        
+
         return true;
     }
 }
