@@ -137,13 +137,6 @@ public class EnemyMovement : MonoBehaviour
             context.Occupants.Clear(currentCell);
             currentCell = targetCell;
             isMoving = false;
-        }
-
-        if (transform.position == targetPosition)
-        {
-            context.Occupants.Clear(currentCell);
-            currentCell = targetCell;
-            isMoving = false;
 
             if (!isChasing && Random.value < pauseChance)
                 pauseTimer = Random.Range(pauseDuration.x, pauseDuration.y);

@@ -16432,7 +16432,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CryptManager
   enemyPrefab: {fileID: 7871030772599379728, guid: 8c87b8dd94b5ac14aaa86bb7845bfa81, type: 3}
   spawnInterval: 3
-  maxEnemiesPerCrypt: 2
+  maxEnemiesPerCrypt: 3
 --- !u!4 &1266696579
 Transform:
   m_ObjectHideFlags: 0

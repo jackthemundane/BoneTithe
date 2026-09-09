@@ -23,6 +23,8 @@ public static class MazeLoader
                 rows.Add(trimmed);
         }
 
+        LevelValidator.ValidateSource(rows, file.name);
+
         int height = rows.Count;
         int width = rows[0].Length;
 
@@ -42,9 +44,11 @@ public static class MazeLoader
             }
         }
 
+        LevelValidator.Validate(level, file.name);
+
         return level;
     }
-    
+
     private static void ParseCharacter(char c, Vector2Int cell, MazeGrid maze, LevelData level)
     {
         // Entity characters sit on floor
@@ -59,12 +63,12 @@ public static class MazeLoader
                 maze.SetCellType(cell, CellType.Floor);
                 level.AddTreasure(cell);
                 return;
-            
-             case 'E':
+
+            case 'E':
                 maze.SetCellType(cell, CellType.Exit);
                 level.SetExit(cell);
                 return;
-            
+
             case 'C':
                 maze.SetCellType(cell, CellType.Crypt);
                 level.AddCrypt(cell);

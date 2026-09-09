@@ -4,7 +4,6 @@ public class MazeGrid
 {
     private CellType[,] cells;
     private float cellSize;
-    public bool ExitUnlocked { get; set; }
 
     public int Width { get; private set; }
     public int Height { get; private set; }
