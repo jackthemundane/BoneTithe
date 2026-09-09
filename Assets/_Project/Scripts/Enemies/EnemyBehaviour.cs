@@ -1,5 +1,6 @@
 public enum EnemyBehaviour
 {
     Wander,
-    Chase
+    Chase,
+    Intercept
 }

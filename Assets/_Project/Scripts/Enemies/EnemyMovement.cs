@@ -12,6 +12,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float loseSightRange = 7f;
     [SerializeField] private float contactRadius = 0.6f;
     [SerializeField] private int pointsForKill = 200;
+    [SerializeField] private int leadDistance = 3;
 
     private GameContext context;
     private Transform target;
@@ -32,7 +33,9 @@ public class EnemyMovement : MonoBehaviour
         target = chaseTarget;
 
         targeting = CreateStrategy(behaviour);
-        chaseStrategy = new ChaseTargeting();
+        chaseStrategy = behaviour == EnemyBehaviour.Intercept
+            ? new InterceptTargeting(leadDistance)
+            : new ChaseTargeting();
 
         currentCell = startCell;
         targetCell = startCell;
@@ -155,6 +158,8 @@ public class EnemyMovement : MonoBehaviour
         {
             case EnemyBehaviour.Wander:
                 return new WanderTargeting();
+            case EnemyBehaviour.Intercept:
+                return new InterceptTargeting(leadDistance);
             default:
                 return new ChaseTargeting();
         }
@@ -199,5 +204,22 @@ public class EnemyMovement : MonoBehaviour
             transform.rotation,
             targetRotation,
             turnSpeed * Time.deltaTime);
+    }
+
+    void OnDrawGizmos()
+    {
+        if (context == null)
+            return;
+
+        InterceptTargeting intercept = (isChasing ? chaseStrategy : targeting) as InterceptTargeting;
+
+        if (intercept == null)
+            return;
+
+        Vector3 goalPosition = context.Grid.GridToWorld(intercept.LastGoal);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(goalPosition + Vector3.up * 0.5f, 0.4f);
+        Gizmos.DrawLine(transform.position + Vector3.up * 0.5f, goalPosition + Vector3.up * 0.5f);
     }
 }
