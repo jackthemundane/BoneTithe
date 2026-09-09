@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Unity.Cinemachine;
 
@@ -17,6 +18,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int startingLives = 3;
     [SerializeField] private float deathPauseDuration = 1.5f;
     [SerializeField] private int pointsPerTreasure = 100;
+    [SerializeField] private GameObject startingEnemyPrefab;
+    [SerializeField] private Transform enemyParent;
 
     private LevelData level;
     private GameContext context;
@@ -24,6 +27,7 @@ public class GameManager : MonoBehaviour
     private PlayerMovement playerMovement;
     private int currentLevelIndex;
     private GameState gameState;
+    private readonly List<GameObject> startingEnemies = new List<GameObject>();
 
     void Start()
     {
@@ -54,6 +58,7 @@ public class GameManager : MonoBehaviour
         builder.Clear();
         treasureManager.Clear();
         cryptManager.Clear();
+        ClearStartingEnemies();
 
         level = MazeLoader.Load(levelFiles[index]);
 
@@ -69,6 +74,7 @@ public class GameManager : MonoBehaviour
         pauseController.Initialize(context);
 
         SpawnPlayer();
+        PlaceStartingEnemies();
 
         cryptManager.Initialize(context, level, playerTransform);
 
@@ -109,6 +115,28 @@ public class GameManager : MonoBehaviour
         playerTransform = player.transform;
     }
 
+    private void PlaceStartingEnemies()
+    {
+        foreach (Vector2Int cell in level.ZombiePositions)
+        {
+            GameObject enemy = Instantiate(startingEnemyPrefab, context.Grid.GridToWorld(cell), Quaternion.identity, enemyParent);
+
+            EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
+            movement.Initialize(context, cell, playerTransform);
+
+            startingEnemies.Add(enemy);
+        }
+    }
+
+    private void ClearStartingEnemies()
+    {
+        foreach (GameObject enemy in startingEnemies)
+            if (enemy != null)
+                Destroy(enemy);
+
+        startingEnemies.Clear();
+    }
+
     void OnDestroy()
     {
         if (gameState != null)
@@ -136,7 +164,8 @@ public class GameManager : MonoBehaviour
 
         cryptManager.ResetForRespawn();
         playerMovement.ResetToStart(level.PlayerStart);
-
+        ClearStartingEnemies();
+        PlaceStartingEnemies();
         context.State.FinishReset();
     }
 

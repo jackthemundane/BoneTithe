@@ -73,6 +73,11 @@ public static class MazeLoader
                 maze.SetCellType(cell, CellType.Crypt);
                 level.AddCrypt(cell);
                 return;
+
+            case 'Z':
+                maze.SetCellType(cell, CellType.Floor);
+                level.AddZombie(cell);
+                return;
         }
 
         // Otherwise it's terrain

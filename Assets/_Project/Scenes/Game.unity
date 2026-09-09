@@ -19561,6 +19561,7 @@ MonoBehaviour:
   levelFiles:
   - {fileID: 4900000, guid: 4f25c5e3f0d083747802d3005fb89139, type: 3}
   - {fileID: 4900000, guid: b79453a7dddfd3e4e949382037b9dc6a, type: 3}
+  - {fileID: 4900000, guid: fd20cc6cbbdaa6c458ae6f23e725ad82, type: 3}
   builder: {fileID: 67190002}
   playerPrefab: {fileID: 3347511299877719797, guid: 95ae4e19e9db32c4a8d7a2a853003b9f, type: 3}
   playerStartCell: {x: 1, y: 1}
@@ -19573,6 +19574,8 @@ MonoBehaviour:
   startingLives: 25
   deathPauseDuration: 1.5
   pointsPerTreasure: 100
+  startingEnemyPrefab: {fileID: 7871030772599379728, guid: 8c87b8dd94b5ac14aaa86bb7845bfa81, type: 3}
+  enemyParent: {fileID: 0}
 --- !u!4 &1609037257
 Transform:
   m_ObjectHideFlags: 0
