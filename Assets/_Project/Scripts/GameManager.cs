@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private HudController hud;
     [SerializeField] private GameOverController gameOverController;
     [SerializeField] private PauseController pauseController;
+    [SerializeField] private GameCompleteController gameCompleteController;
     [SerializeField] private int startingLives = 3;
     [SerializeField] private float deathPauseDuration = 1.5f;
     [SerializeField] private int pointsPerTreasure = 100;
@@ -87,7 +88,7 @@ public class GameManager : MonoBehaviour
 
         if (next >= levelFiles.Length)
         {
-            Debug.Log("All levels complete.");
+            gameCompleteController.Show(gameState.Score);
             return;
         }
 
