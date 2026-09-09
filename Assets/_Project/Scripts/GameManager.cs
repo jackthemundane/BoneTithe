@@ -125,6 +125,8 @@ public class GameManager : MonoBehaviour
             EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
             movement.Initialize(context, cell, playerTransform);
 
+            movement.OnDeath = () => startingEnemies.Remove(enemy);
+
             startingEnemies.Add(enemy);
         }
     }

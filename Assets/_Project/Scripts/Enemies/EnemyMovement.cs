@@ -11,6 +11,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float sightRange = 5f;
     [SerializeField] private float loseSightRange = 7f;
     [SerializeField] private float contactRadius = 0.6f;
+    [SerializeField] private int pointsForKill = 200;
 
     private GameContext context;
     private Transform target;
@@ -22,6 +23,8 @@ public class EnemyMovement : MonoBehaviour
     private float pauseTimer;
     private bool isChasing;
     private ITargetingStrategy chaseStrategy;
+    public System.Action OnDeath;
+    private bool isDead;
 
     public void Initialize(GameContext gameContext, Vector2Int startCell, Transform chaseTarget)
     {
@@ -45,6 +48,9 @@ public class EnemyMovement : MonoBehaviour
 
     void Update()
     {
+        if (isDead)
+            return;
+
         if (context == null || target == null)
             return;
 
@@ -152,6 +158,20 @@ public class EnemyMovement : MonoBehaviour
             default:
                 return new ChaseTargeting();
         }
+    }
+
+    public void Die()
+    {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        context.State.AddScore(pointsForKill);
+
+        OnDeath?.Invoke();
+
+        Destroy(gameObject);
     }
 
     void OnDestroy()

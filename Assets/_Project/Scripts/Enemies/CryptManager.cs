@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 public class CryptManager : MonoBehaviour
@@ -59,6 +60,14 @@ public class CryptManager : MonoBehaviour
             if (crypt.Tick(Time.deltaTime, firstSpawnDelay, spawnInterval, maxEnemiesPerCrypt))
                 TrySpawn(crypt);
         }
+
+        // if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
+        // {
+        //     EnemyMovement victim = GetComponentInChildren<EnemyMovement>();
+
+        //     if (victim != null)
+        //         victim.Die();
+        // }
     }
 
     private void TrySpawn(Crypt crypt)
@@ -91,6 +100,8 @@ public class CryptManager : MonoBehaviour
         EnemyMovement movement = zombie.GetComponent<EnemyMovement>();
 
         movement.Initialize(context, spawnCell, playerTransform);
+
+        movement.OnDeath = () => crypt.LivingZombies--;
 
         crypt.LivingZombies++;
     }
