@@ -6,6 +6,7 @@ public class CryptManager : MonoBehaviour
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private float spawnInterval = 3f;
     [SerializeField] private int maxEnemiesPerCrypt = 2;
+    [SerializeField] private float firstSpawnDelay = 8f;
 
     private readonly List<Crypt> crypts = new List<Crypt>();
     private GameContext context;
@@ -55,7 +56,7 @@ public class CryptManager : MonoBehaviour
 
         foreach (Crypt crypt in crypts)
         {
-            if (crypt.Tick(Time.deltaTime, spawnInterval, maxEnemiesPerCrypt))
+            if (crypt.Tick(Time.deltaTime, firstSpawnDelay, spawnInterval, maxEnemiesPerCrypt))
                 TrySpawn(crypt);
         }
     }

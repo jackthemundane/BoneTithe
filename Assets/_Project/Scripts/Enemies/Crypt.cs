@@ -7,6 +7,7 @@ public class Crypt
     public int LivingZombies { get; set; }
 
     private float spawnTimer;
+    private bool hasSpawned;
 
     public Crypt(Vector2Int cell)
     {
@@ -14,6 +15,7 @@ public class Crypt
         IsDestroyed = false;
         LivingZombies = 0;
         spawnTimer = 0f;
+        hasSpawned = false;
     }
 
     public void Destroy()
@@ -25,10 +27,10 @@ public class Crypt
     {
         LivingZombies = 0;
         spawnTimer = 0f;
+        hasSpawned = false;
     }
 
-    // Returns true when this crypt is ready to spawn
-    public bool Tick(float deltaTime, float interval, int maxZombies)
+    public bool Tick(float deltaTime, float firstInterval, float repeatInterval, int maxZombies)
     {
         if (IsDestroyed)
             return false;
@@ -38,10 +40,13 @@ public class Crypt
 
         spawnTimer += deltaTime;
 
+        float interval = hasSpawned ? repeatInterval : firstInterval;
+
         if (spawnTimer < interval)
             return false;
 
         spawnTimer = 0f;
+        hasSpawned = true;
         return true;
     }
 }

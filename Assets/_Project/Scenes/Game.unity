@@ -20105,6 +20105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   levelFiles:
   - {fileID: 4900000, guid: 4f25c5e3f0d083747802d3005fb89139, type: 3}
+  - {fileID: 4900000, guid: fd20cc6cbbdaa6c458ae6f23e725ad82, type: 3}
   builder: {fileID: 67190002}
   playerPrefab: {fileID: 3347511299877719797, guid: 95ae4e19e9db32c4a8d7a2a853003b9f, type: 3}
   playerStartCell: {x: 1, y: 1}
@@ -20114,7 +20115,7 @@ MonoBehaviour:
   hud: {fileID: 1126387229}
   gameOverController: {fileID: 175368157}
   pauseController: {fileID: 1314509480}
-  gameCompleteController: {fileID: 0}
+  gameCompleteController: {fileID: 1626482628}
   startingLives: 25
   deathPauseDuration: 1.5
   pointsPerTreasure: 100
