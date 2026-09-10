@@ -124,6 +124,9 @@ public class GameManager : MonoBehaviour
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
         movement.Initialize(context, startCell);
 
+        PlayerAuraVisual auraVisual = player.GetComponent<PlayerAuraVisual>();
+        auraVisual.Initialize(context);
+
         playerMovement = movement;
 
         followCamera.Follow = player.transform;
