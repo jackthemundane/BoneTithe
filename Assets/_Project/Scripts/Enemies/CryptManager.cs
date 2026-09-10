@@ -61,13 +61,14 @@ public class CryptManager : MonoBehaviour
                 TrySpawn(crypt);
         }
 
-        // if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
-        // {
-        //     EnemyMovement victim = GetComponentInChildren<EnemyMovement>();
-
-        //     if (victim != null)
-        //         victim.Die();
-        // }
+        // TEMPORARY — debug aura, remove before shipping
+        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            if (context.State.AuraActive)
+                context.State.EndAura();
+            else
+                context.State.ActivateAura();
+        }
     }
 
     private void TrySpawn(Crypt crypt)

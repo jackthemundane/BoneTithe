@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int pointsPerTreasure = 100;
     [SerializeField] private GameObject startingEnemyPrefab;
     [SerializeField] private Transform enemyParent;
+    [SerializeField] private float auraDuration = 8f;
 
     private LevelData level;
     private GameContext context;
@@ -29,14 +30,27 @@ public class GameManager : MonoBehaviour
     private int currentLevelIndex;
     private GameState gameState;
     private readonly List<GameObject> startingEnemies = new List<GameObject>();
+    private float auraTimer;
 
     void Start()
     {
         gameState = new GameState(startingLives);
         gameState.OnPlayerDied += HandlePlayerDied;
         gameState.OnLevelComplete += HandleLevelComplete;
+        gameState.OnAuraChanged += HandleAuraChanged;
 
         LoadLevel(0);
+    }
+
+    void Update()
+    {
+        if (!gameState.AuraActive)
+            return;
+
+        auraTimer -= Time.deltaTime;
+
+        if (auraTimer <= 0f)
+            gameState.EndAura();
     }
 
     private void UnsubscribeFromLevel()
@@ -146,6 +160,7 @@ public class GameManager : MonoBehaviour
         {
             gameState.OnPlayerDied -= HandlePlayerDied;
             gameState.OnLevelComplete -= HandleLevelComplete;
+            gameState.OnAuraChanged -= HandleAuraChanged;
         }
 
         treasureManager.OnTreasureCollected -= HandleTreasureCollected;
@@ -169,11 +184,18 @@ public class GameManager : MonoBehaviour
         playerMovement.ResetToStart(level.PlayerStart);
         ClearStartingEnemies();
         PlaceStartingEnemies();
+        gameState.EndAura();
         context.State.FinishReset();
     }
 
     private void HandleTreasureCollected()
     {
         context.State.AddScore(pointsPerTreasure);
+    }
+
+    private void HandleAuraChanged()
+    {
+        if (gameState.AuraActive)
+            auraTimer = auraDuration;
     }
 }

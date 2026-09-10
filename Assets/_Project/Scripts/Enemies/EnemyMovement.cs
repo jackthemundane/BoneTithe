@@ -14,6 +14,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float contactRadius = 0.6f;
     [SerializeField] private int pointsForKill = 200;
     [SerializeField] private int leadDistance = 3;
+    [SerializeField] private float fleeSpeed = 2f;
 
     private GameContext context;
     private Transform target;
@@ -29,6 +30,7 @@ public class EnemyMovement : MonoBehaviour
     private bool isDead;
     private bool isClose;
     private ITargetingStrategy directChase;
+    private ITargetingStrategy fleeStrategy;
 
     public void Initialize(GameContext gameContext, Vector2Int startCell, Transform chaseTarget)
     {
@@ -41,6 +43,7 @@ public class EnemyMovement : MonoBehaviour
             : new ChaseTargeting();
 
         directChase = new ChaseTargeting();
+        fleeStrategy = new FleeTargeting();
 
         currentCell = startCell;
         targetCell = startCell;
@@ -93,7 +96,9 @@ public class EnemyMovement : MonoBehaviour
 
         ITargetingStrategy active;
 
-        if (isClose)
+        if (context.State.AuraActive)
+            active = fleeStrategy;
+        else if (isClose)
             active = directChase;
         else if (isChasing)
             active = chaseStrategy;
@@ -143,7 +148,12 @@ public class EnemyMovement : MonoBehaviour
 
         float distance = Vector3.Distance(transform.position, target.position);
 
-        if (distance <= contactRadius)
+        if (distance > contactRadius)
+            return;
+
+        if (context.State.AuraActive)
+            Die();
+        else
             context.State.LoseLife();
     }
 
@@ -151,7 +161,7 @@ public class EnemyMovement : MonoBehaviour
     {
         Vector3 targetPosition = context.Grid.GridToWorld(targetCell);
 
-        float speed = isChasing ? chaseSpeed : moveSpeed;
+        float speed = context.State.AuraActive ? fleeSpeed : (isChasing ? chaseSpeed : moveSpeed);
 
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
 

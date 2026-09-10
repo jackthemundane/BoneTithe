@@ -8,10 +8,10 @@ public class GameState
     public event Action OnScoreChanged;
     public event Action OnLevelComplete;
     public int Score => bankedScore + levelScore;
-
     public int Lives { get; private set; }
     public bool IsDying { get; private set; }
-
+    public bool AuraActive { get; private set; }
+    public event Action OnAuraChanged;
     private int bankedScore;
     private int levelScore;
 
@@ -66,5 +66,20 @@ public class GameState
     public void FinishReset()
     {
         IsDying = false;
+    }
+
+    public void ActivateAura()
+    {
+        AuraActive = true;
+        OnAuraChanged?.Invoke();
+    }
+
+    public void EndAura()
+    {
+        if (!AuraActive)
+            return;
+
+        AuraActive = false;
+        OnAuraChanged?.Invoke();
     }
 }
