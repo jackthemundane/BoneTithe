@@ -20125,7 +20125,7 @@ MonoBehaviour:
   gameOverController: {fileID: 175368157}
   pauseController: {fileID: 1314509480}
   gameCompleteController: {fileID: 1626482628}
-  startingLives: 25
+  startingLives: 3
   deathPauseDuration: 1.5
   pointsPerTreasure: 100
   startingEnemyPrefab: {fileID: 7871030772599379728, guid: 8c87b8dd94b5ac14aaa86bb7845bfa81, type: 3}

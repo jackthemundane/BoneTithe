@@ -10,6 +10,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float chaseSpeed = 4f;
     [SerializeField] private float sightRange = 5f;
     [SerializeField] private float loseSightRange = 7f;
+    [SerializeField] private float closeRange = 2f;
     [SerializeField] private float contactRadius = 0.6f;
     [SerializeField] private int pointsForKill = 200;
     [SerializeField] private int leadDistance = 3;
@@ -26,6 +27,8 @@ public class EnemyMovement : MonoBehaviour
     private ITargetingStrategy chaseStrategy;
     public System.Action OnDeath;
     private bool isDead;
+    private bool isClose;
+    private ITargetingStrategy directChase;
 
     public void Initialize(GameContext gameContext, Vector2Int startCell, Transform chaseTarget)
     {
@@ -36,6 +39,8 @@ public class EnemyMovement : MonoBehaviour
         chaseStrategy = behaviour == EnemyBehaviour.Intercept
             ? new InterceptTargeting(leadDistance)
             : new ChaseTargeting();
+
+        directChase = new ChaseTargeting();
 
         currentCell = startCell;
         targetCell = startCell;
@@ -86,7 +91,14 @@ public class EnemyMovement : MonoBehaviour
     {
         Vector2Int playerCell = context.Grid.WorldToGrid(target.position);
 
-        ITargetingStrategy active = isChasing ? chaseStrategy : targeting;
+        ITargetingStrategy active;
+
+        if (isClose)
+            active = directChase;
+        else if (isChasing)
+            active = chaseStrategy;
+        else
+            active = targeting;
 
         Vector2Int next = active.ChooseNextCell(currentCell, playerCell, context);
 
@@ -120,6 +132,8 @@ public class EnemyMovement : MonoBehaviour
             if (distance <= sightRange)
                 isChasing = true;
         }
+
+        isClose = distance <= closeRange;
     }
 
     private void CheckContact()
