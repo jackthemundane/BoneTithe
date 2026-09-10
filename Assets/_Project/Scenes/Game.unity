@@ -16838,10 +16838,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4b5f22c6fbd70247b094304de45db84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CryptManager
-  enemyPrefab: {fileID: 7871030772599379728, guid: 6e2d4e26b746b6d4681b32f0275d21d4, type: 3}
-  spawnInterval: 3
-  maxEnemiesPerCrypt: 3
-  firstSpawnDelay: 8
+  enemyPrefab: {fileID: 7703420199227255569, guid: 6e2d4e26b746b6d4681b32f0275d21d4, type: 3}
+  spawnInterval: 10
+  maxEnemiesPerCrypt: 2
+  firstSpawnDelay: 15
 --- !u!4 &1266696579
 Transform:
   m_ObjectHideFlags: 0
@@ -20106,7 +20106,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   levelFiles:
   - {fileID: 4900000, guid: 4f25c5e3f0d083747802d3005fb89139, type: 3}
+  - {fileID: 4900000, guid: b79453a7dddfd3e4e949382037b9dc6a, type: 3}
   - {fileID: 4900000, guid: fd20cc6cbbdaa6c458ae6f23e725ad82, type: 3}
+  - {fileID: 4900000, guid: c300b7bf1974af141893e9e33b3e6c8c, type: 3}
+  - {fileID: 4900000, guid: 74e9928032e35014eaa8388e11b0195d, type: 3}
+  - {fileID: 4900000, guid: 2e485b8980974f546a961fcdb7b43d93, type: 3}
+  - {fileID: 4900000, guid: c320a0b23b07a20409867780d4ea688d, type: 3}
+  - {fileID: 4900000, guid: bd94cc2d32524fd429ecaef4862cad4c, type: 3}
+  - {fileID: 4900000, guid: 6a1430622a40ee1498432c0c3270e592, type: 3}
+  - {fileID: 4900000, guid: 38ee6a7d07734a04dab0f3ec9c360c3b, type: 3}
   builder: {fileID: 67190002}
   playerPrefab: {fileID: 3347511299877719797, guid: 95ae4e19e9db32c4a8d7a2a853003b9f, type: 3}
   playerStartCell: {x: 1, y: 1}
