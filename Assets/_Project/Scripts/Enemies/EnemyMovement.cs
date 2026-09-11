@@ -15,6 +15,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private int pointsForKill = 200;
     [SerializeField] private int leadDistance = 3;
     [SerializeField] private float fleeSpeed = 2f;
+    [SerializeField] private GameObject frightenedSweatVFX;
 
     private GameContext context;
     private Transform target;
@@ -88,6 +89,9 @@ public class EnemyMovement : MonoBehaviour
             animator.SetFloat("Speed", isMoving ? 1f : 0f);
             animator.SetBool("Chasing", isChasing);
         }
+
+        if (frightenedSweatVFX != null)
+            frightenedSweatVFX.SetActive(context.State.AuraActive);
     }
 
     private void ChooseNextCell()

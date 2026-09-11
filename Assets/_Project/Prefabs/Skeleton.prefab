@@ -1,5 +1,76 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5403368879301935591
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7035708350389170603}
+    m_Modifications:
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.752
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00397
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4309964648528760389, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_Name
+      value: FrightenedSweatVFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 4309964648528760389, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+--- !u!4 &4819738719709037911 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 585390480200910000, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+  m_PrefabInstance: {fileID: 5403368879301935591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8155048456625131426 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4309964648528760389, guid: 0550e9510b6f0064d93bf265db2945f8, type: 3}
+  m_PrefabInstance: {fileID: 5403368879301935591}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7361522864065828416
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54,7 +125,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: b239a79cb9a426c4188389383b35c23a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4819738719709037911}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b239a79cb9a426c4188389383b35c23a, type: 3}
       insertIndex: -1
@@ -63,6 +137,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5313768848424756891}
   m_SourcePrefab: {fileID: 100100000, guid: b239a79cb9a426c4188389383b35c23a, type: 3}
+--- !u!4 &7035708350389170603 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b239a79cb9a426c4188389383b35c23a, type: 3}
+  m_PrefabInstance: {fileID: 7361522864065828416}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7703420199227255569 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b239a79cb9a426c4188389383b35c23a, type: 3}
@@ -88,9 +167,12 @@ MonoBehaviour:
   chaseSpeed: 3
   sightRange: 4
   loseSightRange: 5
+  closeRange: 2
   contactRadius: 0.5
   pointsForKill: 200
   leadDistance: 3
+  fleeSpeed: 2
+  frightenedSweatVFX: {fileID: 8155048456625131426}
 --- !u!95 &5313768848424756891
 Animator:
   serializedVersion: 7
