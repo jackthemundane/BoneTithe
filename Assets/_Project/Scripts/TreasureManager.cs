@@ -15,13 +15,21 @@ public class TreasureManager : MonoBehaviour
 
     public void Spawn(LevelData level)
     {
-        foreach (Vector2Int cell in level.TreasurePositions)
+        for (int y = 0; y < level.Grid.Height; y++)
         {
-            Vector3 position = level.Grid.GridToWorld(cell) + Vector3.up * 0.5f;
-            GameObject treasure = Instantiate(treasurePrefab, position, treasurePrefab.transform.rotation, transform);
-            treasure.name = $"Treasure_{cell.x}_{cell.y}";
+            for (int x = 0; x < level.Grid.Width; x++)
+            {
+                Vector2Int cell = new Vector2Int(x, y);
 
-            treasures[cell] = treasure;
+                if (!level.Grid.IsWalkable(cell))
+                    continue;
+
+                Vector3 position = level.Grid.GridToWorld(cell) + Vector3.up * 0.5f;
+                GameObject treasure = Instantiate(treasurePrefab, position, treasurePrefab.transform.rotation, transform);
+                treasure.name = $"Bone_{cell.x}_{cell.y}";
+
+                treasures[cell] = treasure;
+            }
         }
 
         TotalCount = treasures.Count;

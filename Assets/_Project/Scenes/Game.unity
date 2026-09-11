@@ -2355,7 +2355,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 426f82189ffcfc646ba14335eb71761f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreasureManager
-  treasurePrefab: {fileID: 8614431697636191267, guid: 700929d52ee7bdc4e9f7b0d562ff66c1, type: 3}
+  treasurePrefab: {fileID: 8614431697636191267, guid: 0f6ab0e6fef664c4690c56dd80d7f87f, type: 3}
 --- !u!4 &155213557
 Transform:
   m_ObjectHideFlags: 0
@@ -24784,7 +24784,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 19.999817, y: -20}
+  m_AnchoredPosition: {x: 19.999756, y: -20}
   m_SizeDelta: {x: 225, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!4 &2066889132 stripped
