@@ -108,5 +108,6 @@ public class CryptManager : MonoBehaviour
         movement.OnDeath = () => crypt.LivingZombies--;
 
         crypt.LivingZombies++;
+        AudioManager.Instance.PlayCryptSpawnAt(position);
     }
 }

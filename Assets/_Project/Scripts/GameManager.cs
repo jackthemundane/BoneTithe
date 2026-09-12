@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AuraPickupManager auraPickupManager;
     [SerializeField] private float readyDuration = 2f;
     [SerializeField] private ReadyPanelController readyPanelController;
+    [SerializeField] private float auraWarningTime = 3f;
 
     private LevelData level;
     private GameContext context;
@@ -34,6 +35,7 @@ public class GameManager : MonoBehaviour
     private GameState gameState;
     private readonly List<GameObject> startingEnemies = new List<GameObject>();
     private float auraTimer;
+    private bool warningPlayed;
 
     void Start()
     {
@@ -51,6 +53,12 @@ public class GameManager : MonoBehaviour
             return;
 
         auraTimer -= Time.deltaTime;
+
+        if (!warningPlayed && auraTimer <= auraWarningTime)
+        {
+            warningPlayed = true;
+            AudioManager.Instance.PlayAuraWarning();
+        }
 
         if (auraTimer <= 0f)
             gameState.EndAura();
@@ -185,7 +193,8 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator DeathSequence()
     {
-        // Freeze everything while the death beat plays
+        AudioManager.Instance.PlayPlayerDeath();
+
         Time.timeScale = 0f;
 
         yield return new WaitForSecondsRealtime(deathPauseDuration);
@@ -219,6 +228,14 @@ public class GameManager : MonoBehaviour
     private void HandleAuraChanged()
     {
         if (gameState.AuraActive)
+        {
             auraTimer = auraDuration;
+            warningPlayed = false;
+            AudioManager.Instance.PlayAuraActivate();
+        }
+        else
+        {
+            AudioManager.Instance.PlayAuraEnd();
+        }
     }
 }

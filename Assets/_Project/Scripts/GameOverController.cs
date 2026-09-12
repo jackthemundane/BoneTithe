@@ -31,6 +31,8 @@ public class GameOverController : MonoBehaviour
 
     private void Show()
     {
+        AudioManager.Instance.PlayGameOver();
+
         gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
 

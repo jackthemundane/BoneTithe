@@ -199,10 +199,14 @@ public class PlayerMovement : MonoBehaviour
     {
         if (context.Treasure.TryCollect(currentCell))
         {
+            AudioManager.Instance.PlayBonePickup();
+
             if (context.Treasure.CollectedCount >= context.Treasure.TotalCount)
             {
                 context.Grid.SetCellType(context.ExitCell, CellType.ExitOpen);
                 context.Builder.ReplaceTile(context.ExitCell);
+
+                AudioManager.Instance.PlayGateUnlock();
             }
         }
 

@@ -203,6 +203,8 @@ public class EnemyMovement : MonoBehaviour
 
         isDead = true;
 
+        AudioManager.Instance.PlayEnemyDeath();
+
         context.State.AddScore(pointsForKill);
 
         OnDeath?.Invoke();
