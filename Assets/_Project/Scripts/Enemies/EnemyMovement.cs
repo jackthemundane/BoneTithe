@@ -66,6 +66,9 @@ public class EnemyMovement : MonoBehaviour
         if (context == null || target == null)
             return;
 
+        if (!context.State.IsReady)
+            return;
+
         UpdateChaseState();
         CheckContact();
 

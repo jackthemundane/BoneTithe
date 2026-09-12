@@ -55,6 +55,9 @@ public class CryptManager : MonoBehaviour
         if (context == null)
             return;
 
+        if (!context.State.IsReady)
+            return;
+
         foreach (Crypt crypt in crypts)
         {
             if (crypt.Tick(Time.deltaTime, firstSpawnDelay, spawnInterval, maxEnemiesPerCrypt))

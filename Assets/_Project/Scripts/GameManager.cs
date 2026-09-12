@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform enemyParent;
     [SerializeField] private float auraDuration = 8f;
     [SerializeField] private AuraPickupManager auraPickupManager;
+    [SerializeField] private float readyDuration = 2f;
+    [SerializeField] private ReadyPanelController readyPanelController;
 
     private LevelData level;
     private GameContext context;
@@ -63,6 +65,7 @@ public class GameManager : MonoBehaviour
 
         hud.Unsubscribe();
         gameOverController.Unsubscribe();
+        readyPanelController.Unsubscribe();
     }
 
     private void LoadLevel(int index)
@@ -90,6 +93,7 @@ public class GameManager : MonoBehaviour
         hud.Initialize(context);
         gameOverController.Initialize(context);
         pauseController.Initialize(context);
+        readyPanelController.Initialize(context);
 
         SpawnPlayer();
         PlaceStartingEnemies();
@@ -97,6 +101,8 @@ public class GameManager : MonoBehaviour
         cryptManager.Initialize(context, level, playerTransform);
 
         treasureManager.OnTreasureCollected += HandleTreasureCollected;
+
+        StartCoroutine(ReadySequence());
     }
 
     private void HandleLevelComplete()
@@ -192,6 +198,17 @@ public class GameManager : MonoBehaviour
         PlaceStartingEnemies();
         gameState.EndAura();
         context.State.FinishReset();
+
+        yield return ReadySequence();
+    }
+
+    private IEnumerator ReadySequence()
+    {
+        gameState.BeginCountdown();
+
+        yield return new WaitForSeconds(readyDuration);
+
+        gameState.FinishCountdown();
     }
 
     private void HandleTreasureCollected()

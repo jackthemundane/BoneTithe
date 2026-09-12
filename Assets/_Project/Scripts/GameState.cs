@@ -7,13 +7,17 @@ public class GameState
     public event Action OnGameOver;
     public event Action OnScoreChanged;
     public event Action OnLevelComplete;
-    public int Score => bankedScore + levelScore;
+    public event Action OnReadyChanged;
+    public event Action OnAuraChanged;
+
     public int Lives { get; private set; }
     public bool IsDying { get; private set; }
+    public bool IsReady { get; private set; } = true;
     public bool AuraActive { get; private set; }
-    public event Action OnAuraChanged;
+
     private int bankedScore;
     private int levelScore;
+    public int Score => bankedScore + levelScore;
 
     public GameState(int startingLives)
     {
@@ -81,5 +85,17 @@ public class GameState
 
         AuraActive = false;
         OnAuraChanged?.Invoke();
+    }
+
+    public void BeginCountdown()
+    {
+        IsReady = false;
+        OnReadyChanged?.Invoke();
+    }
+
+    public void FinishCountdown()
+    {
+        IsReady = true;
+        OnReadyChanged?.Invoke();
     }
 }

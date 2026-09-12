@@ -50,6 +50,9 @@ public class PlayerMovement : MonoBehaviour
         if (context == null)
             return;
 
+        if (!context.State.IsReady)
+            return;
+
         if (isMoving)
             ContinueMove();
 
