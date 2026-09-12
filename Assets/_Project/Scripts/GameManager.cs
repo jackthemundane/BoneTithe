@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject startingEnemyPrefab;
     [SerializeField] private Transform enemyParent;
     [SerializeField] private float auraDuration = 8f;
+    [SerializeField] private AuraPickupManager auraPickupManager;
 
     private LevelData level;
     private GameContext context;
@@ -73,16 +74,18 @@ public class GameManager : MonoBehaviour
         builder.Clear();
         treasureManager.Clear();
         cryptManager.Clear();
+        auraPickupManager.Clear();
         ClearStartingEnemies();
 
         level = MazeLoader.Load(levelFiles[index]);
 
         builder.Build(level.Grid);
         treasureManager.Spawn(level);
+        auraPickupManager.Spawn(level);
 
         OccupantGrid occupants = new OccupantGrid(level.Grid.Width, level.Grid.Height);
 
-        context = new GameContext(level.Grid, builder, treasureManager, level.ExitCell, occupants, gameState);
+        context = new GameContext(level.Grid, builder, treasureManager, auraPickupManager, level.ExitCell, occupants, gameState);
 
         hud.Initialize(context);
         gameOverController.Initialize(context);

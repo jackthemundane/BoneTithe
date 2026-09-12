@@ -24,6 +24,9 @@ public class TreasureManager : MonoBehaviour
                 if (!level.Grid.IsWalkable(cell))
                     continue;
 
+                if (level.TreasurePositions.Contains(cell))
+                    continue;
+
                 Vector3 position = level.Grid.GridToWorld(cell) + Vector3.up * 0.5f;
                 GameObject treasure = Instantiate(treasurePrefab, position, treasurePrefab.transform.rotation, transform);
                 treasure.name = $"Bone_{cell.x}_{cell.y}";
