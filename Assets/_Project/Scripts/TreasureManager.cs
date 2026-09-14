@@ -23,6 +23,9 @@ public class TreasureManager : MonoBehaviour
 
                 if (!level.Grid.IsWalkable(cell))
                     continue;
+                
+                  if (level.Grid.GetCellType(cell) == CellType.KegShed)
+                    continue;
 
                 if (level.TreasurePositions.Contains(cell))
                     continue;
