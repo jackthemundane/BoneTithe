@@ -9,11 +9,13 @@ public class GameState
     public event Action OnLevelComplete;
     public event Action OnReadyChanged;
     public event Action OnAuraChanged;
+    public event Action OnKegChanged;
 
     public int Lives { get; private set; }
     public bool IsDying { get; private set; }
     public bool IsReady { get; private set; } = true;
     public bool AuraActive { get; private set; }
+    public bool HasKeg { get; private set; }
 
     private int bankedScore;
     private int levelScore;
@@ -85,6 +87,24 @@ public class GameState
 
         AuraActive = false;
         OnAuraChanged?.Invoke();
+    }
+
+    public void TakeKeg()
+    {
+        if (HasKeg)
+            return;
+
+        HasKeg = true;
+        OnKegChanged?.Invoke();
+    }
+
+    public void SpendKeg()
+    {
+        if (!HasKeg)
+            return;
+
+        HasKeg = false;
+        OnKegChanged?.Invoke();
     }
 
     public void BeginCountdown()

@@ -78,6 +78,11 @@ public static class MazeLoader
                 maze.SetCellType(cell, CellType.Floor);
                 level.AddZombie(cell);
                 return;
+
+            case 'K':
+                maze.SetCellType(cell, CellType.Floor);
+                level.AddKeg(cell);
+                return;
         }
 
         // Otherwise it's terrain

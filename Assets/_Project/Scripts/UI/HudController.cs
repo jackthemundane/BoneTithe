@@ -6,6 +6,7 @@ public class HudController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI treasureText;
     [SerializeField] private TextMeshProUGUI livesText;
     [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private GameObject kegIndicator;
 
     private GameContext context;
 
@@ -15,6 +16,8 @@ public class HudController : MonoBehaviour
         context.Treasure.OnTreasureCollected += Refresh;
         context.State.OnLivesChanged += Refresh;
         context.State.OnScoreChanged += Refresh;
+        context.State.OnKegChanged += HandleKegChanged;
+        kegIndicator.SetActive(context.State.HasKeg);
 
         Refresh();
     }
@@ -37,6 +40,12 @@ public class HudController : MonoBehaviour
         context.Treasure.OnTreasureCollected -= Refresh;
         context.State.OnLivesChanged -= Refresh;
         context.State.OnScoreChanged -= Refresh;
+        context.State.OnKegChanged -= HandleKegChanged;
+    }
+
+    private void HandleKegChanged()
+    {
+        kegIndicator.SetActive(context.State.HasKeg);
     }
 
     void OnDestroy()
