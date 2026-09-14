@@ -160,7 +160,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   moveSpeed: 2
-  behaviour: 2
+  behaviour: 0
+  huntBehaviour: 2
   turnSpeed: 360
   pauseChance: 0.4
   pauseDuration: {x: 0.3, y: 0.8}

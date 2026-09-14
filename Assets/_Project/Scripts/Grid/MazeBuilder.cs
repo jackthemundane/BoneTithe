@@ -101,6 +101,12 @@ public class MazeBuilder : MonoBehaviour
             return maze.GetCellType(cell) == CellType.ExitOpen ? gateOpenPrefab : gateClosedPrefab;
         }
 
+        if (maze.GetCellType(cell) == CellType.KegShed)
+        {
+            rotation = GetTileRotation(cell, CellType.KegShed);
+            return tileVisuals.GetPrefab(CellType.KegShed);
+        }
+
         // Straight fence — model runs along the west edge at rotation 0
         rotation = GetEdgeRotation(west, east, south, north, 270f);
         return fencePrefab;
@@ -108,7 +114,7 @@ public class MazeBuilder : MonoBehaviour
 
     private Quaternion GetTileRotation(Vector2Int cell, CellType type)
     {
-        if (type != CellType.Crypt)
+        if (type != CellType.Crypt && type != CellType.KegShed)
             return Quaternion.identity;
 
         foreach (Vector2Int offset in Neighbours)

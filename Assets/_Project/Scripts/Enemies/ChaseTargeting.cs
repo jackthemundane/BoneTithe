@@ -6,7 +6,7 @@ public class ChaseTargeting : ITargetingStrategy
     {
         bool IsPassable(Vector2Int cell)
         {
-            if (!context.Grid.IsWalkable(cell))
+            if (!context.Grid.IsWalkableByEnemy(cell))
                 return false;
 
             // The goal is the player's cell — never treat that as blocked

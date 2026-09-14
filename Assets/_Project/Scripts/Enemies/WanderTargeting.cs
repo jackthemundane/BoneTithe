@@ -18,7 +18,7 @@ public class WanderTargeting : ITargetingStrategy
         {
             Vector2Int candidate = currentCell + dir;
 
-            if (!context.Grid.IsWalkable(candidate))
+            if (!context.Grid.IsWalkableByEnemy(candidate))
                 continue;
 
             // ── new ──

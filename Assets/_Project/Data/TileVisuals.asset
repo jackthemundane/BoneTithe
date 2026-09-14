@@ -38,3 +38,6 @@ MonoBehaviour:
   - cellType: 5
     prefabs:
     - {fileID: 5194287306776974710, guid: d71d0c371416a7a409ea2317820636bf, type: 3}
+  - cellType: 6
+    prefabs:
+    - {fileID: 2589990715356114367, guid: 8fa8463948e986042b505b8de920c797, type: 3}

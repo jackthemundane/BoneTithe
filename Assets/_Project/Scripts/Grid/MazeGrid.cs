@@ -55,6 +55,14 @@ public class MazeGrid
         }
     }
 
+    public bool IsWalkableByEnemy(Vector2Int cell)
+    {
+        if (GetCellType(cell) == CellType.KegShed)
+            return false;
+
+        return IsWalkable(cell);
+    }
+
     public Vector3 GridToWorld(Vector2Int cell)
     {
         return new Vector3(cell.x * cellSize, 0f, cell.y * cellSize);

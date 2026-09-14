@@ -85,7 +85,7 @@ public class CryptManager : MonoBehaviour
             if (!context.Grid.IsWalkable(neighbour))
                 continue;
 
-            // ── new ── don't spawn onto the player or another enemy
+            
             if (context.Occupants.Get(neighbour) != OccupantType.None)
                 continue;
 

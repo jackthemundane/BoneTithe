@@ -213,7 +213,7 @@ public class PlayerMovement : MonoBehaviour
         if (context.AuraPickups.TryCollect(currentCell))
             context.State.ActivateAura();
 
-        if (context.KegDispensers.IsDispenser(currentCell))
+        if (context.Grid.GetCellType(currentCell) == CellType.KegShed)
             context.State.TakeKeg();
 
         if (context.Grid.GetCellType(currentCell) == CellType.ExitOpen)

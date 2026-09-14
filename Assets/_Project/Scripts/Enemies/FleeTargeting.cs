@@ -17,7 +17,7 @@ public class FleeTargeting : ITargetingStrategy
         {
             Vector2Int candidate = currentCell + direction;
 
-            if (!context.Grid.IsWalkable(candidate))
+            if (!context.Grid.IsWalkableByEnemy(candidate))
                 continue;
 
             if (!context.Occupants.IsFreeForEnemy(candidate))

@@ -80,8 +80,7 @@ public static class MazeLoader
                 return;
 
             case 'K':
-                maze.SetCellType(cell, CellType.Floor);
-                level.AddKeg(cell);
+                maze.SetCellType(cell, CellType.KegShed);
                 return;
         }
 

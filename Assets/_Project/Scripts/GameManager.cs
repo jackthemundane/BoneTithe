@@ -26,7 +26,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float readyDuration = 2f;
     [SerializeField] private ReadyPanelController readyPanelController;
     [SerializeField] private float auraWarningTime = 3f;
-    [SerializeField] private KegDispenserManager kegDispenserManager;
 
     private LevelData level;
     private GameContext context;
@@ -87,7 +86,6 @@ public class GameManager : MonoBehaviour
         treasureManager.Clear();
         cryptManager.Clear();
         auraPickupManager.Clear();
-        kegDispenserManager.Clear();
 
         ClearStartingEnemies();
 
@@ -96,11 +94,10 @@ public class GameManager : MonoBehaviour
         builder.Build(level.Grid);
         treasureManager.Spawn(level);
         auraPickupManager.Spawn(level);
-        kegDispenserManager.Spawn(level);
 
         OccupantGrid occupants = new OccupantGrid(level.Grid.Width, level.Grid.Height);
 
-        context = new GameContext(level.Grid, builder, treasureManager, auraPickupManager, kegDispenserManager, level.ExitCell, occupants, gameState);
+        context = new GameContext(level.Grid, builder, treasureManager, auraPickupManager, level.ExitCell, occupants, gameState);
 
         hud.Initialize(context);
         gameOverController.Initialize(context);

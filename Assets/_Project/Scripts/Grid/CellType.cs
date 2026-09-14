@@ -5,5 +5,6 @@ public enum CellType
     Exit,
     ExitOpen,
     Crypt,
-    Rubble
+    Rubble,
+    KegShed
 }

@@ -25,7 +25,7 @@ public class InterceptTargeting : ITargetingStrategy
 
         bool IsPassable(Vector2Int cell)
         {
-            if (!context.Grid.IsWalkable(cell))
+            if (!context.Grid.IsWalkableByEnemy(cell))
                 return false;
 
             // The goal itself is never treated as blocked
@@ -51,7 +51,7 @@ public class InterceptTargeting : ITargetingStrategy
         {
             Vector2Int candidate = playerCell + heading * lead;
 
-            if (context.Grid.IsWalkable(candidate))
+            if (context.Grid.IsWalkableByEnemy(candidate))
                 return candidate;
         }
 

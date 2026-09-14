@@ -3490,51 +3490,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6611cdea3a245854b8625966703e0e47, type: 3}
   m_PrefabInstance: {fileID: 230303457}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &232564958
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 232564959}
-  - component: {fileID: 232564960}
-  m_Layer: 0
-  m_Name: KegDispenserManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &232564959
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 232564958}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.48499, y: 0.03, z: 5.38619}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1647525534}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &232564960
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 232564958}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 330162cdd0b360a46beff2fc39b797fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KegDispenserManager
-  dispenserPrefab: {fileID: 7103751914167431071, guid: 8fa8463948e986042b505b8de920c797, type: 3}
 --- !u!1001 &232941960
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20784,7 +20739,6 @@ MonoBehaviour:
   readyDuration: 2
   readyPanelController: {fileID: 11706440}
   auraWarningTime: 3
-  kegDispenserManager: {fileID: 232564960}
 --- !u!4 &1609037257
 Transform:
   m_ObjectHideFlags: 0
@@ -21361,7 +21315,6 @@ Transform:
   - {fileID: 199574047}
   - {fileID: 1793312515}
   - {fileID: 1771202718}
-  - {fileID: 232564959}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1652299281 stripped
@@ -25574,7 +25527,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 19.999878, y: -20}
+  m_AnchoredPosition: {x: 19.999939, y: -20}
   m_SizeDelta: {x: 225, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!4 &2066889132 stripped
@@ -26407,63 +26360,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6611cdea3a245854b8625966703e0e47, type: 3}
   m_PrefabInstance: {fileID: 2128799846}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &2887536652117487155
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7103751914167431071, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_Name
-      value: KegDispenser
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 95.664
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 531.1193
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7628614078453462309, guid: 8fa8463948e986042b505b8de920c797, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8fa8463948e986042b505b8de920c797, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -26473,4 +26369,3 @@ SceneRoots:
   - {fileID: 1749783459}
   - {fileID: 1560886050}
   - {fileID: 98689653}
-  - {fileID: 2887536652117487155}

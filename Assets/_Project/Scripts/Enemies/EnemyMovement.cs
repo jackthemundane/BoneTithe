@@ -4,6 +4,7 @@ public class EnemyMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 3.5f;
     [SerializeField] private EnemyBehaviour behaviour = EnemyBehaviour.Chase;
+    [SerializeField] private EnemyBehaviour huntBehaviour = EnemyBehaviour.Chase;
     [SerializeField] private float turnSpeed = 360f;
     [SerializeField] private float pauseChance = 0.4f;
     [SerializeField] private Vector2 pauseDuration = new Vector2(0.3f, 0.8f);
@@ -39,9 +40,7 @@ public class EnemyMovement : MonoBehaviour
         target = chaseTarget;
 
         targeting = CreateStrategy(behaviour);
-        chaseStrategy = behaviour == EnemyBehaviour.Intercept
-            ? new InterceptTargeting(leadDistance)
-            : new ChaseTargeting();
+        chaseStrategy = CreateStrategy(huntBehaviour);
 
         directChase = new ChaseTargeting();
         fleeStrategy = new FleeTargeting();
@@ -132,6 +131,13 @@ public class EnemyMovement : MonoBehaviour
     {
         Vector2Int playerCell = context.Grid.WorldToGrid(target.position);
         float distance = Vector2Int.Distance(currentCell, playerCell);
+
+        if (context.Grid.GetCellType(playerCell) == CellType.KegShed)
+        {
+            isChasing = false;
+            isClose = false;
+            return;
+        }
 
         if (isChasing)
         {
@@ -243,6 +249,12 @@ public class EnemyMovement : MonoBehaviour
     {
         if (context == null)
             return;
+
+        if (!isMoving)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireCube(transform.position + Vector3.up, Vector3.one * 0.6f);
+        }
 
         InterceptTargeting intercept = (isChasing ? chaseStrategy : targeting) as InterceptTargeting;
 

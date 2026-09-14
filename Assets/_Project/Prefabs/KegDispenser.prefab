@@ -1,24 +1,53 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &2492460272294125246
+--- !u!1 &2589990715356114367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8133198372426678380}
+  m_Layer: 0
+  m_Name: KegDispenser
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8133198372426678380
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2589990715356114367}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9160514198388459225}
+  - {fileID: 1699346429104949202}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1161915439385436217
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 7628614078453462309}
+    m_TransformParent: {fileID: 8133198372426678380}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 18dcbc1fe324fd04b9470ee74d66afd9, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 18dcbc1fe324fd04b9470ee74d66afd9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 18dcbc1fe324fd04b9470ee74d66afd9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 18dcbc1fe324fd04b9470ee74d66afd9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -61,22 +90,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18dcbc1fe324fd04b9470ee74d66afd9, type: 3}
---- !u!4 &2674089330537937237 stripped
+--- !u!4 &1699346429104949202 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 18dcbc1fe324fd04b9470ee74d66afd9, type: 3}
-  m_PrefabInstance: {fileID: 2492460272294125246}
+  m_PrefabInstance: {fileID: 1161915439385436217}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &7950244685899780814
+--- !u!1001 &8694786617071673650
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 8133198372426678380}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5
+      value: 1.6
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalScale.y
@@ -100,7 +129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalRotation.x
@@ -108,11 +137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -120,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -128,18 +157,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
       propertyPath: m_Name
-      value: KegDispenser
+      value: structure-metal-roof
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2674089330537937237}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
---- !u!4 &7628614078453462309 stripped
+--- !u!4 &9160514198388459225 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b972a77e4510d1b4ba1c11c3bca686fe, type: 3}
-  m_PrefabInstance: {fileID: 7950244685899780814}
+  m_PrefabInstance: {fileID: 8694786617071673650}
   m_PrefabAsset: {fileID: 0}
