@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float turnSpeed = 720f;
     [SerializeField] private GameObject placedKegPrefab;
     [SerializeField] private Transform kegParent;
+    [SerializeField, Range(0, 2)] private int kegDropOffset = 0;
 
     private Vector2Int currentCell;
     private Vector2Int targetCell;
@@ -237,15 +238,33 @@ public class PlayerMovement : MonoBehaviour
         if (!WasDropPressed())
             return;
 
-        Vector3 position = context.Grid.GridToWorld(cell: currentCell);
+        Vector2Int dropCell = ResolveDropCell();
+
+        Vector3 position = context.Grid.GridToWorld(dropCell);
 
         GameObject keg = Instantiate(placedKegPrefab, position, placedKegPrefab.transform.rotation, kegParent);
-        keg.name = $"PlacedKeg_{currentCell.x}_{currentCell.y}";
+        keg.name = $"PlacedKeg_{dropCell.x}_{dropCell.y}";
 
         PlacedKeg placed = keg.GetComponent<PlacedKeg>();
-        placed.Initialize(context, currentCell, transform);
+        placed.Initialize(context, dropCell, transform);
 
         context.State.SpendKeg();
+    }
+
+    private Vector2Int ResolveDropCell()
+    {
+        // While moving, currentCell is the cell we left — targetCell is where the body actually is
+        Vector2Int baseCell = isMoving ? targetCell : currentCell;
+
+        for (int offset = kegDropOffset; offset > 0; offset--)
+        {
+            Vector2Int candidate = baseCell + currentDirection * offset;
+
+            if (context.Grid.IsWalkable(candidate))
+                return candidate;
+        }
+
+        return baseCell;
     }
 
     public void SetKegParent(Transform parent)

@@ -10,6 +10,10 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip auraWarning;
     [SerializeField] private AudioClip auraEnd;
 
+    [Header("Kegs")]
+    [SerializeField] private AudioClip kegExplode;
+    [SerializeField, Range(0f, 1f)] private float kegExplodeVolume = 1f;
+
     [Header("Enemies")]
     [SerializeField] private AudioClip cryptSpawn;
     [SerializeField] private AudioClip[] enemyDeath;
@@ -42,6 +46,7 @@ public class AudioManager : MonoBehaviour
     public void PlayAuraEnd() => Play(auraEnd);
     public void PlayCryptSpawn() => Play(cryptSpawn);
     public void PlayEnemyDeath() => PlayRandom(enemyDeath);
+    public void PlayKegExplode() => Play(kegExplode, kegExplodeVolume);
     public void PlayGateUnlock() => Play(gateUnlock);
     public void PlayPlayerDeath() => Play(playerDeath);
     public void PlayGameOver() => Play(gameOver);

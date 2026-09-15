@@ -3,6 +3,8 @@ using UnityEngine;
 public class PlacedKeg : MonoBehaviour
 {
     [SerializeField] private float fuseDuration = 3f;
+    [SerializeField] private GameObject explosionVFXPrefab;
+    [SerializeField] private float explosionVFXLifetime = 2f;
 
     private GameContext context;
     private Vector2Int cell;
@@ -45,19 +47,25 @@ public class PlacedKeg : MonoBehaviour
     {
         hasExploded = true;
 
+        AudioManager.Instance.PlayKegExplode();
+
+        EnemyMovement[] enemies = FindObjectsByType<EnemyMovement>();
+
         foreach (Vector2Int offset in BlastOffsets)
-            ResolveCell(cell + offset);
+            ResolveCell(cell + offset, enemies);
 
         Destroy(gameObject);
     }
 
-    private void ResolveCell(Vector2Int target)
+    private void ResolveCell(Vector2Int target, EnemyMovement[] enemies)
     {
         if (!context.Grid.InBounds(target))
             return;
 
         if (context.Grid.IsPerimeter(target))
             return;
+
+        SpawnExplosionVFX(target);
 
         CellType type = context.Grid.GetCellType(target);
 
@@ -70,24 +78,32 @@ public class PlacedKeg : MonoBehaviour
             context.Builder.ReplaceTile(target);
         }
 
-        KillEnemyAt(target);
+        KillEnemyAt(target, enemies);
 
-        if (context.Grid.WorldToGrid(playerTransform.position) == target)
+        if (playerTransform != null && context.Grid.WorldToGrid(playerTransform.position) == target)
             context.State.LoseLife();
     }
 
-    private void KillEnemyAt(Vector2Int target)
+    private void SpawnExplosionVFX(Vector2Int target)
     {
-        EnemyMovement[] enemies = FindObjectsByType<EnemyMovement>();
+        if (explosionVFXPrefab == null)
+            return;
 
-        Debug.Log($"Blast cell {target}: found {enemies.Length} enemies");
+        Vector3 position = context.Grid.GridToWorld(target) + Vector3.up * 0.5f;
 
+        GameObject vfx = Instantiate(
+            explosionVFXPrefab,
+            position,
+            explosionVFXPrefab.transform.rotation,
+            transform.parent);
+
+        Destroy(vfx, explosionVFXLifetime);
+    }
+
+    private void KillEnemyAt(Vector2Int target, EnemyMovement[] enemies)
+    {
         foreach (EnemyMovement enemy in enemies)
-        {
-            Debug.Log($"  enemy at {enemy.CurrentCell}");
-
             if (enemy.CurrentCell == target)
                 enemy.Die();
-        }
     }
 }

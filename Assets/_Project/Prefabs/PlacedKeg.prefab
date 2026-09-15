@@ -45,7 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9de22c6077a6e324398059c5e4c8a283, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacedKeg
-  fuseDuration: 5
+  fuseDuration: 3
+  explosionVFXPrefab: {fileID: 4162703737536108738, guid: 0bdbb54493e093c418531785523d825c, type: 3}
+  explosionVFXLifetime: 2
 --- !u!1001 &1392940429125837352
 PrefabInstance:
   m_ObjectHideFlags: 0

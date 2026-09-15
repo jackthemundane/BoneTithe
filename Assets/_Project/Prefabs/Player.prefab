@@ -371,6 +371,7 @@ MonoBehaviour:
   turnSpeed: 720
   placedKegPrefab: {fileID: 7021890423371949883, guid: aa64615262cf7fd40986f778e0ef1f13, type: 3}
   kegParent: {fileID: 0}
+  kegDropOffset: 0
 --- !u!114 &5588812908133561586
 MonoBehaviour:
   m_ObjectHideFlags: 0

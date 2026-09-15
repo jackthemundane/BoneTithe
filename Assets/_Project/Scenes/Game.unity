@@ -3803,6 +3803,8 @@ MonoBehaviour:
   auraActivate: {fileID: 8300000, guid: 04233827d5358ba438763d1e62ce57d1, type: 3}
   auraWarning: {fileID: 8300000, guid: e441d38e16f62d241ab0e31a5299ac96, type: 3}
   auraEnd: {fileID: 0}
+  kegExplode: {fileID: 0}
+  kegExplodeVolume: 1
   cryptSpawn: {fileID: 8300000, guid: d2c124b5c2b82d54fbb7bc3867ed96c3, type: 3}
   enemyDeath:
   - {fileID: 8300000, guid: 65316c40bbe436b4f8c89a163f939a57, type: 3}
