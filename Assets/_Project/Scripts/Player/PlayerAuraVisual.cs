@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerAuraVisual : MonoBehaviour
 {
     [SerializeField] private GameObject auraEffect;
+    [SerializeField] private GameObject carriedKeg;
 
     private GameContext context;
 
@@ -10,6 +11,9 @@ public class PlayerAuraVisual : MonoBehaviour
     {
         context = gameContext;
         context.State.OnAuraChanged += HandleAuraChanged;
+
+        context.State.OnKegChanged += HandleKegChanged;
+        carriedKeg.SetActive(context.State.HasKeg);
 
         auraEffect.SetActive(context.State.AuraActive);
     }
@@ -19,11 +23,17 @@ public class PlayerAuraVisual : MonoBehaviour
         auraEffect.SetActive(context.State.AuraActive);
     }
 
+    private void HandleKegChanged()
+    {
+        carriedKeg.SetActive(context.State.HasKeg);
+    }
+
     void OnDestroy()
     {
         if (context == null)
             return;
 
         context.State.OnAuraChanged -= HandleAuraChanged;
+        context.State.OnKegChanged -= HandleKegChanged;
     }
 }

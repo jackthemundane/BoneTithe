@@ -62,7 +62,10 @@ public class PlayerMovement : MonoBehaviour
         FaceMoveDirection();
 
         if (animator != null)
+        {
             animator.SetFloat("Speed", isMoving ? 1f : 0f, 0.05f, Time.deltaTime);
+            animator.SetBool("Carrying", context.State.HasKeg);
+        }
     }
 
     private void TryStartMove()
