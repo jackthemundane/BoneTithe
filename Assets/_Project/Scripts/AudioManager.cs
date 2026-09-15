@@ -22,6 +22,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip gateUnlock;
     [SerializeField] private AudioClip playerDeath;
     [SerializeField] private AudioClip gameOver;
+    [SerializeField] private AudioClip levelComplete;
 
     [Header("Mix")]
     [SerializeField, Range(0f, 1f)] private float sfxVolume = 1f;
@@ -48,6 +49,7 @@ public class AudioManager : MonoBehaviour
     public void PlayEnemyDeath() => PlayRandom(enemyDeath);
     public void PlayKegExplode() => Play(kegExplode, kegExplodeVolume);
     public void PlayGateUnlock() => Play(gateUnlock);
+    public void PlayLevelComplete() => Play(levelComplete);
     public void PlayPlayerDeath() => Play(playerDeath);
     public void PlayGameOver() => Play(gameOver);
 

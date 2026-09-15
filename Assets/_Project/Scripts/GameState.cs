@@ -16,6 +16,7 @@ public class GameState
     public bool IsReady { get; private set; } = true;
     public bool AuraActive { get; private set; }
     public bool HasKeg { get; private set; }
+    public int LastLevelScore { get; private set; }
 
     private int bankedScore;
     private int levelScore;
@@ -58,6 +59,7 @@ public class GameState
 
     public void BankLevelScore()
     {
+        LastLevelScore = levelScore;
         bankedScore += levelScore;
         levelScore = 0;
         OnScoreChanged?.Invoke();

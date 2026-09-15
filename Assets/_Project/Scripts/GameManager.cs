@@ -27,6 +27,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ReadyPanelController readyPanelController;
     [SerializeField] private float auraWarningTime = 3f;
     [SerializeField] private Transform placedKegParent;
+    [SerializeField] private LevelCompleteController levelCompleteController;
+    [SerializeField] private float levelCompleteDuration = 2f;
 
     private LevelData level;
     private GameContext context;
@@ -118,13 +120,34 @@ public class GameManager : MonoBehaviour
 
     private void HandleLevelComplete()
     {
+        StartCoroutine(LevelCompleteSequence());
+    }
+
+    private IEnumerator LevelCompleteSequence()
+    {
         int next = currentLevelIndex + 1;
 
         if (next >= levelFiles.Length)
         {
             gameCompleteController.Show(gameState.Score);
-            return;
+            yield break;
         }
+
+        AudioManager.Instance.PlayLevelComplete();
+
+        Time.timeScale = 0f;
+
+        levelCompleteController.Show(
+            currentLevelIndex + 1,
+            levelFiles.Length,
+            gameState.LastLevelScore,
+            gameState.Score);
+
+        yield return new WaitForSecondsRealtime(levelCompleteDuration);
+
+        levelCompleteController.Hide();
+
+        Time.timeScale = 1f;
 
         LoadLevel(next);
     }
