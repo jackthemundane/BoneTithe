@@ -97,7 +97,7 @@ public class GameManager : MonoBehaviour
 
         OccupantGrid occupants = new OccupantGrid(level.Grid.Width, level.Grid.Height);
 
-        context = new GameContext(level.Grid, builder, treasureManager, auraPickupManager, level.ExitCell, occupants, gameState);
+        context = new GameContext(level.Grid, builder, treasureManager, auraPickupManager, level.ExitCell, occupants, cryptManager, gameState);
 
         hud.Initialize(context);
         gameOverController.Initialize(context);

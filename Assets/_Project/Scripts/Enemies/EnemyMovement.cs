@@ -33,6 +33,7 @@ public class EnemyMovement : MonoBehaviour
     private bool isClose;
     private ITargetingStrategy directChase;
     private ITargetingStrategy fleeStrategy;
+    public Vector2Int CurrentCell => currentCell;
 
     public void Initialize(GameContext gameContext, Vector2Int startCell, Transform chaseTarget)
     {

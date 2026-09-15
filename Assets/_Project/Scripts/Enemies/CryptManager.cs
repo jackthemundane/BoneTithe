@@ -30,6 +30,13 @@ public class CryptManager : MonoBehaviour
             crypts.Add(new Crypt(cell));
     }
 
+    public void DestroyCryptAt(Vector2Int cell)
+    {
+        foreach (Crypt crypt in crypts)
+            if (crypt.Cell == cell)
+                crypt.Destroy();
+    }
+
     public void ResetForRespawn()
     {
         // Remove every spawned enemy
@@ -64,7 +71,7 @@ public class CryptManager : MonoBehaviour
                 TrySpawn(crypt);
         }
 
-        // TEMPORARY — debug aura, remove before shipping
+        // TEMPORARY — cheat mode, hit k to aura
         if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
         {
             if (context.State.AuraActive)
@@ -85,7 +92,7 @@ public class CryptManager : MonoBehaviour
             if (!context.Grid.IsWalkable(neighbour))
                 continue;
 
-            
+
             if (context.Occupants.Get(neighbour) != OccupantType.None)
                 continue;
 

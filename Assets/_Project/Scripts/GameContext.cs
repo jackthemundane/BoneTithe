@@ -9,6 +9,7 @@ public class GameContext
     public Vector2Int ExitCell { get; }
     public OccupantGrid Occupants { get; }
     public GameState State { get; }
+    public CryptManager Crypts { get; }
 
     public GameContext(
         MazeGrid grid,
@@ -17,6 +18,7 @@ public class GameContext
         AuraPickupManager auraPickups,
         Vector2Int exitCell,
         OccupantGrid occupants,
+        CryptManager crypts,
         GameState state)
     {
         Grid = grid;
@@ -25,6 +27,7 @@ public class GameContext
         AuraPickups = auraPickups;
         ExitCell = exitCell;
         Occupants = occupants;
+        Crypts = crypts;
         State = state;
     }
 }

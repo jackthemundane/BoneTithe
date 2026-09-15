@@ -243,7 +243,7 @@ public class PlayerMovement : MonoBehaviour
         keg.name = $"PlacedKeg_{currentCell.x}_{currentCell.y}";
 
         PlacedKeg placed = keg.GetComponent<PlacedKeg>();
-        placed.Initialize(context, currentCell);
+        placed.Initialize(context, currentCell, transform);
 
         context.State.SpendKeg();
     }
