@@ -248,6 +248,11 @@ public class PlayerMovement : MonoBehaviour
         context.State.SpendKeg();
     }
 
+    public void SetKegParent(Transform parent)
+    {
+        kegParent = parent;
+    }
+
     private bool WasDropPressed()
     {
         Keyboard kb = Keyboard.current;

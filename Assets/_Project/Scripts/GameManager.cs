@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float readyDuration = 2f;
     [SerializeField] private ReadyPanelController readyPanelController;
     [SerializeField] private float auraWarningTime = 3f;
+    [SerializeField] private Transform placedKegParent;
 
     private LevelData level;
     private GameContext context;
@@ -87,6 +88,7 @@ public class GameManager : MonoBehaviour
         cryptManager.Clear();
         auraPickupManager.Clear();
 
+        ClearPlacedKegs();
         ClearStartingEnemies();
 
         level = MazeLoader.Load(levelFiles[index]);
@@ -145,6 +147,8 @@ public class GameManager : MonoBehaviour
         PlayerAuraVisual auraVisual = player.GetComponent<PlayerAuraVisual>();
         auraVisual.Initialize(context);
 
+        movement.SetKegParent(placedKegParent);
+
         playerMovement = movement;
 
         followCamera.Follow = player.transform;
@@ -173,6 +177,12 @@ public class GameManager : MonoBehaviour
                 Destroy(enemy);
 
         startingEnemies.Clear();
+    }
+
+    private void ClearPlacedKegs()
+    {
+        for (int i = placedKegParent.childCount - 1; i >= 0; i--)
+            Destroy(placedKegParent.GetChild(i).gameObject);
     }
 
     void OnDestroy()
@@ -205,6 +215,7 @@ public class GameManager : MonoBehaviour
         cryptManager.ResetForRespawn();
         playerMovement.ResetToStart(level.PlayerStart);
         ClearStartingEnemies();
+        ClearPlacedKegs();
         PlaceStartingEnemies();
         gameState.EndAura();
         gameState.SpendKeg();

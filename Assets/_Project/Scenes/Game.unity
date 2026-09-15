@@ -20770,6 +20770,7 @@ MonoBehaviour:
   readyDuration: 2
   readyPanelController: {fileID: 11706440}
   auraWarningTime: 3
+  placedKegParent: {fileID: 978766754}
 --- !u!4 &1609037257
 Transform:
   m_ObjectHideFlags: 0
