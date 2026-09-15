@@ -45,7 +45,7 @@ public class AudioManager : MonoBehaviour
     public void PlayAuraActivate() => Play(auraActivate);
     public void PlayAuraWarning() => Play(auraWarning);
     public void PlayAuraEnd() => Play(auraEnd);
-    public void PlayCryptSpawn() => Play(cryptSpawn);
+    //public void PlayCryptSpawn() => Play(cryptSpawn);
     public void PlayEnemyDeath() => PlayRandom(enemyDeath);
     public void PlayKegExplode() => Play(kegExplode, kegExplodeVolume);
     public void PlayGateUnlock() => Play(gateUnlock);
@@ -67,6 +67,12 @@ public class AudioManager : MonoBehaviour
             return;
 
         AudioSource.PlayClipAtPoint(cryptSpawn, position, sfxVolume);
+    }
+
+    public void StopMusic()
+    {
+        if (musicSource != null)
+            musicSource.Stop();
     }
 
     private void PlayRandom(AudioClip[] clips, float volume = 1f)

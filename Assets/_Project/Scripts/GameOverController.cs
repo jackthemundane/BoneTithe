@@ -31,6 +31,7 @@ public class GameOverController : MonoBehaviour
 
     private void Show()
     {
+        AudioManager.Instance.StopMusic();
         AudioManager.Instance.PlayGameOver();
 
         gameOverPanel.SetActive(true);
