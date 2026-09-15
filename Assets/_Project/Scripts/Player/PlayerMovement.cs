@@ -6,6 +6,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private bool continuousMovement = true;
     [SerializeField] private float turnSpeed = 720f;
+    [SerializeField] private GameObject placedKegPrefab;
+    [SerializeField] private Transform kegParent;
 
     private Vector2Int currentCell;
     private Vector2Int targetCell;
@@ -60,6 +62,8 @@ public class PlayerMovement : MonoBehaviour
             TryStartMove();
 
         FaceMoveDirection();
+
+        TryDropKeg();
 
         if (animator != null)
         {
@@ -223,5 +227,36 @@ public class PlayerMovement : MonoBehaviour
         {
             context.State.CompleteLevel();
         }
+    }
+
+    private void TryDropKeg()
+    {
+        if (!context.State.HasKeg)
+            return;
+
+        if (!WasDropPressed())
+            return;
+
+        Vector3 position = context.Grid.GridToWorld(cell: currentCell);
+
+        GameObject keg = Instantiate(placedKegPrefab, position, placedKegPrefab.transform.rotation, kegParent);
+        keg.name = $"PlacedKeg_{currentCell.x}_{currentCell.y}";
+
+        PlacedKeg placed = keg.GetComponent<PlacedKeg>();
+        placed.Initialize(context, currentCell);
+
+        context.State.SpendKeg();
+    }
+
+    private bool WasDropPressed()
+    {
+        Keyboard kb = Keyboard.current;
+
+        if (kb != null && kb.spaceKey.wasPressedThisFrame)
+            return true;
+
+        Gamepad pad = Gamepad.current;
+
+        return pad != null && pad.buttonSouth.wasPressedThisFrame;
     }
 }

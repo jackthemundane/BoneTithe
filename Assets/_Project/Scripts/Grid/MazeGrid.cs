@@ -22,6 +22,14 @@ public class MazeGrid
             && cell.y >= 0 && cell.y < Height;
     }
 
+    public bool IsPerimeter(Vector2Int cell)
+    {
+        return cell.x == 0
+            || cell.y == 0
+            || cell.x == Width - 1
+            || cell.y == Height - 1;
+    }
+
     public CellType GetCellType(Vector2Int cell)
     {
         if (!InBounds(cell))
@@ -47,7 +55,6 @@ public class MazeGrid
         {
             case CellType.Wall:
             case CellType.Crypt:
-            case CellType.Rubble:
             case CellType.Exit:
                 return false;
             default:
