@@ -10,6 +10,7 @@ public class GameState
     public event Action OnReadyChanged;
     public event Action OnAuraChanged;
     public event Action OnKegChanged;
+    public event Action OnGateUnlocked;
 
     public int Lives { get; private set; }
     public bool IsDying { get; private set; }
@@ -69,6 +70,11 @@ public class GameState
     {
         BankLevelScore();
         OnLevelComplete?.Invoke();
+    }
+
+    public void UnlockGate()
+    {
+        OnGateUnlocked?.Invoke();
     }
 
     public void FinishReset()

@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CryptManager cryptManager;
     [SerializeField] private HudController hud;
     [SerializeField] private GameOverController gameOverController;
+    [SerializeField] private ToastController toastController;
     [SerializeField] private PauseController pauseController;
     [SerializeField] private GameCompleteController gameCompleteController;
     [SerializeField] private int startingLives = 3;
@@ -77,6 +78,7 @@ public class GameManager : MonoBehaviour
         hud.Unsubscribe();
         gameOverController.Unsubscribe();
         readyPanelController.Unsubscribe();
+        toastController.Unsubscribe();
     }
 
     private void LoadLevel(int index)
@@ -107,6 +109,7 @@ public class GameManager : MonoBehaviour
         gameOverController.Initialize(context);
         pauseController.Initialize(context);
         readyPanelController.Initialize(context);
+        toastController.Initialize(context);
 
         SpawnPlayer();
         PlaceStartingEnemies();

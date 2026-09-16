@@ -215,6 +215,7 @@ public class PlayerMovement : MonoBehaviour
                 context.Builder.ReplaceTile(context.ExitCell);
 
                 AudioManager.Instance.PlayGateUnlock();
+                context.State.UnlockGate();
             }
         }
 
