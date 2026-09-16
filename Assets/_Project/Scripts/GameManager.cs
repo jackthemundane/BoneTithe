@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
     {
         gameState = new GameState(startingLives);
         gameState.OnPlayerDied += HandlePlayerDied;
+        gameState.OnGameOver += HandleGameOver;
         gameState.OnLevelComplete += HandleLevelComplete;
         gameState.OnAuraChanged += HandleAuraChanged;
 
@@ -76,7 +77,6 @@ public class GameManager : MonoBehaviour
         treasureManager.OnTreasureCollected -= HandleTreasureCollected;
 
         hud.Unsubscribe();
-        gameOverController.Unsubscribe();
         readyPanelController.Unsubscribe();
         toastController.Unsubscribe();
     }
@@ -106,7 +106,6 @@ public class GameManager : MonoBehaviour
         context = new GameContext(level.Grid, builder, treasureManager, auraPickupManager, level.ExitCell, occupants, cryptManager, gameState);
 
         hud.Initialize(context);
-        gameOverController.Initialize(context);
         pauseController.Initialize(context);
         readyPanelController.Initialize(context);
         toastController.Initialize(context);
@@ -179,6 +178,7 @@ public class GameManager : MonoBehaviour
 
         followCamera.Follow = player.transform;
         playerTransform = player.transform;
+        cryptManager.SetPlayer(playerTransform);
     }
 
     private void PlaceStartingEnemies()
@@ -230,6 +230,8 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator DeathSequence()
     {
+        float deathLength = playerMovement.PlayDeath();
+
         AudioManager.Instance.PlayPlayerDeath();
 
         Time.timeScale = 0f;
@@ -239,7 +241,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
 
         cryptManager.ResetForRespawn();
-        playerMovement.ResetToStart(level.PlayerStart);
+        SpawnPlayer();
         ClearStartingEnemies();
         ClearPlacedKegs();
         PlaceStartingEnemies();
@@ -249,6 +251,24 @@ public class GameManager : MonoBehaviour
         context.State.FinishReset();
 
         yield return ReadySequence();
+    }
+
+    private void HandleGameOver()
+    {
+        StartCoroutine(GameOverSequence());
+    }
+
+    private IEnumerator GameOverSequence()
+    {
+        float deathLength = playerMovement.PlayDeath();
+
+        AudioManager.Instance.PlayPlayerDeath();
+
+        Time.timeScale = 0f;
+
+        yield return new WaitForSecondsRealtime(deathLength + deathPauseDuration);
+
+        gameOverController.Show();
     }
 
     private IEnumerator ReadySequence()

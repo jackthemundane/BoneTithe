@@ -8,28 +8,7 @@ public class GameOverController : MonoBehaviour
     [SerializeField] private GameObject firstSelected;
     [SerializeField] private string mainMenuSceneName = "MainMenu";
 
-    private GameContext context;
-
-    public void Initialize(GameContext gameContext)
-    {
-        context = gameContext;
-        context.State.OnGameOver += Show;
-    }
-
-    public void Unsubscribe()
-    {
-        if (context == null)
-            return;
-
-        context.State.OnGameOver -= Show;
-    }
-
-    void OnDestroy()
-    {
-        Unsubscribe();
-    }
-
-    private void Show()
+    public void Show()
     {
         AudioManager.Instance.StopMusic();
         AudioManager.Instance.PlayGameOver();

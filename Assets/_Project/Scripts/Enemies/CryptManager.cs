@@ -30,6 +30,11 @@ public class CryptManager : MonoBehaviour
             crypts.Add(new Crypt(cell));
     }
 
+    public void SetPlayer(Transform player)
+    {
+        playerTransform = player;
+    }
+
     public void DestroyCryptAt(Vector2Int cell)
     {
         foreach (Crypt crypt in crypts)

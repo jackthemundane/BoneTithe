@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float turnSpeed = 720f;
     [SerializeField] private GameObject placedKegPrefab;
     [SerializeField] private Transform kegParent;
+    [SerializeField] private AnimationClip dieClip;
     [SerializeField, Range(0, 2)] private int kegDropOffset = 0;
 
     private Vector2Int currentCell;
@@ -34,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void ResetToStart(Vector2Int startCell)
     {
+
         context.Occupants.Clear(currentCell);
         context.Occupants.Clear(targetCell);
 
@@ -46,6 +48,16 @@ public class PlayerMovement : MonoBehaviour
 
         transform.position = context.Grid.GridToWorld(startCell);
         context.Occupants.Set(startCell, OccupantType.Player);
+    }
+
+    public float PlayDeath()
+    {
+        if (animator == null || dieClip == null)
+            return 0f;
+
+        animator.SetTrigger("Die");
+
+        return dieClip.length;
     }
 
     void Update()
@@ -283,5 +295,14 @@ public class PlayerMovement : MonoBehaviour
         Gamepad pad = Gamepad.current;
 
         return pad != null && pad.buttonSouth.wasPressedThisFrame;
+    }
+
+    void OnDestroy()
+    {
+        if (context == null)
+            return;
+
+        context.Occupants.Clear(currentCell);
+        context.Occupants.Clear(targetCell);
     }
 }
