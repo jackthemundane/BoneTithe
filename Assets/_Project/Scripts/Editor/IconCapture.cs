@@ -5,7 +5,7 @@ using UnityEngine;
 public class IconCapture
 {
     private const int Size = 512;
-    private const string FileName = "Icon_Keg.png";
+    private const string FileName = "Icon_Lantern_UnLit.png";
 
     [MenuItem("Tools/Capture Icon")]
     private static void Capture()

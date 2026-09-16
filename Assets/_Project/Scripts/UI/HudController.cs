@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEngine.UI;
 using UnityEngine;
 
 public class HudController : MonoBehaviour
@@ -7,6 +8,9 @@ public class HudController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI livesText;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private GameObject kegIndicator;
+    [SerializeField] private Image[] lifeIcons;
+    [SerializeField] private Sprite lifeLitSprite;
+    [SerializeField] private Sprite lifeUnlitSprite;
 
     private GameContext context;
 
@@ -28,8 +32,10 @@ public class HudController : MonoBehaviour
             return;
 
         treasureText.text = $"Treasure: {context.Treasure.CollectedCount} / {context.Treasure.TotalCount}";
-        livesText.text = $"Lives: {context.State.Lives}";
         scoreText.text = $"Score: {context.State.Score}";
+
+        for (int i = 0; i < lifeIcons.Length; i++)
+            lifeIcons[i].sprite = i < context.State.Lives ? lifeLitSprite : lifeUnlitSprite;
     }
 
     public void Unsubscribe()
