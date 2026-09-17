@@ -15,6 +15,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private HudController hud;
     [SerializeField] private GameOverController gameOverController;
     [SerializeField] private ToastController toastController;
+    [SerializeField] private LevelIntro[] levelIntros;
+    [SerializeField] private LevelIntroController levelIntroController;
     [SerializeField] private PauseController pauseController;
     [SerializeField] private GameCompleteController gameCompleteController;
     [SerializeField] private int startingLives = 3;
@@ -117,7 +119,15 @@ public class GameManager : MonoBehaviour
 
         treasureManager.OnTreasureCollected += HandleTreasureCollected;
 
-        StartCoroutine(ReadySequence());
+        StartCoroutine(StartLevelSequence());
+    }
+
+    private IEnumerator StartLevelSequence()
+    {
+        if (currentLevelIndex < levelIntros.Length)
+            yield return levelIntroController.Show(levelIntros[currentLevelIndex]);
+
+        yield return ReadySequence();
     }
 
     private void HandleLevelComplete()

@@ -84,6 +84,10 @@ public class CryptManager : MonoBehaviour
             else
                 context.State.ActivateAura();
         }
+
+        // TEMPORARY — cheat mode, hit l to complete level
+        if (Keyboard.current != null && Keyboard.current.lKey.wasPressedThisFrame)
+            context.State.CompleteLevel();
     }
 
     private void TrySpawn(Crypt crypt)
