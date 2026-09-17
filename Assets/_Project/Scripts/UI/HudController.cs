@@ -31,7 +31,7 @@ public class HudController : MonoBehaviour
         if (context == null)
             return;
 
-        treasureText.text = $"Treasure: {context.Treasure.CollectedCount} / {context.Treasure.TotalCount}";
+        treasureText.text = $"{context.Treasure.CollectedCount} / {context.Treasure.TotalCount}";
         scoreText.text = $"Score: {context.State.Score}";
 
         for (int i = 0; i < lifeIcons.Length; i++)
