@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
     private readonly List<GameObject> startingEnemies = new List<GameObject>();
     private float auraTimer;
     private bool warningPlayed;
+    public static bool SkipIntros;
 
     void Start()
     {
@@ -124,8 +125,9 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator StartLevelSequence()
     {
-        if (currentLevelIndex < levelIntros.Length)
+        if (!SkipIntros && currentLevelIndex < levelIntros.Length && !string.IsNullOrWhiteSpace(levelIntros[currentLevelIndex].title))
             yield return levelIntroController.Show(levelIntros[currentLevelIndex]);
+        Debug.Log($"StartLevelSequence: SkipIntros = {SkipIntros}");
 
         yield return ReadySequence();
     }

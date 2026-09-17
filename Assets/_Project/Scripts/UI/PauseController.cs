@@ -35,7 +35,7 @@ public class PauseController : MonoBehaviour
     {
         if (context != null && (context.State.Lives <= 0 || context.State.IsDying))
             return;
-        
+
         isPaused = !isPaused;
 
         pausePanel.SetActive(isPaused);
@@ -53,12 +53,14 @@ public class PauseController : MonoBehaviour
 
     public void RestartLevel()
     {
+        GameManager.SkipIntros = true;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void ReturnToMenu()
     {
+        GameManager.SkipIntros = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuSceneName);
     }
