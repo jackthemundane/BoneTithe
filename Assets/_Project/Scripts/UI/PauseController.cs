@@ -40,6 +40,7 @@ public class PauseController : MonoBehaviour
 
         pausePanel.SetActive(isPaused);
         Time.timeScale = isPaused ? 0f : 1f;
+        AudioListener.pause = isPaused;
 
         if (isPaused)
             EventSystem.current.SetSelectedGameObject(firstSelectedOnPause);
@@ -55,6 +56,7 @@ public class PauseController : MonoBehaviour
     {
         GameManager.SkipIntros = true;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
@@ -62,6 +64,7 @@ public class PauseController : MonoBehaviour
     {
         GameManager.SkipIntros = false;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
         SceneManager.LoadScene(mainMenuSceneName);
     }
 }

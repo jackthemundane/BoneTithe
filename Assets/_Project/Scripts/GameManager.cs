@@ -87,6 +87,7 @@ public class GameManager : MonoBehaviour
     private void LoadLevel(int index)
     {
         UnsubscribeFromLevel();
+        AudioManager.Instance.StopSfx();
 
         currentLevelIndex = index;
 

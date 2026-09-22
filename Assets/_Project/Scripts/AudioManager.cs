@@ -75,6 +75,11 @@ public class AudioManager : MonoBehaviour
             musicSource.Stop();
     }
 
+    public void StopSfx()
+    {
+        source.Stop();
+    }
+
     private void PlayRandom(AudioClip[] clips, float volume = 1f)
     {
         if (clips == null || clips.Length == 0)
