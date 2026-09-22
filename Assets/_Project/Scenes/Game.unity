@@ -22338,11 +22338,6 @@ MonoBehaviour:
   - {fileID: 4900000, guid: fd20cc6cbbdaa6c458ae6f23e725ad82, type: 3}
   - {fileID: 4900000, guid: c300b7bf1974af141893e9e33b3e6c8c, type: 3}
   - {fileID: 4900000, guid: 74e9928032e35014eaa8388e11b0195d, type: 3}
-  - {fileID: 4900000, guid: 2e485b8980974f546a961fcdb7b43d93, type: 3}
-  - {fileID: 4900000, guid: c320a0b23b07a20409867780d4ea688d, type: 3}
-  - {fileID: 4900000, guid: bd94cc2d32524fd429ecaef4862cad4c, type: 3}
-  - {fileID: 4900000, guid: 6a1430622a40ee1498432c0c3270e592, type: 3}
-  - {fileID: 4900000, guid: 38ee6a7d07734a04dab0f3ec9c360c3b, type: 3}
   builder: {fileID: 67190002}
   playerPrefab: {fileID: 3347511299877719797, guid: 95ae4e19e9db32c4a8d7a2a853003b9f, type: 3}
   playerStartCell: {x: 1, y: 1}
@@ -22370,6 +22365,9 @@ MonoBehaviour:
     body: Grab bombs from the sheds and hit space (or A/X on a controller) to drop
       them and  blow up crypts and enemies
     image: {fileID: 21300000, guid: 7dca7b0978196674e92b8342fc568667, type: 3}
+  - title: Blow up walls too
+    body: Bombs can also destroy walls and expose new routes
+    image: {fileID: 21300000, guid: b6967d5e2173dd04d90d3cc2e157b592, type: 3}
   levelIntroController: {fileID: 1403829943}
   pauseController: {fileID: 1314509480}
   gameCompleteController: {fileID: 1626482628}
