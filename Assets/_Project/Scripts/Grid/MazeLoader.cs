@@ -23,7 +23,7 @@ public static class MazeLoader
                 rows.Add(trimmed);
         }
 
-        LevelValidator.ValidateSource(rows, file.name);
+        LevelFileValidator.ValidateSource(rows, file.name);
 
         int height = rows.Count;
         int width = rows[0].Length;
@@ -59,7 +59,7 @@ public static class MazeLoader
 
             case 'T':
                 maze.SetCellType(cell, CellType.Floor);
-                level.AddTreasure(cell);
+                level.AddAura(cell);
                 return;
 
             case 'E':

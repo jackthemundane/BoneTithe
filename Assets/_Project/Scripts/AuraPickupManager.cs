@@ -9,7 +9,7 @@ public class AuraPickupManager : MonoBehaviour
 
     public void Spawn(LevelData level)
     {
-        foreach (Vector2Int cell in level.TreasurePositions)
+        foreach (Vector2Int cell in level.AuraPositions)
         {
             Vector3 position = level.Grid.GridToWorld(cell) + Vector3.up * 0.5f;
             GameObject pickup = Instantiate(pickupPrefab, position, pickupPrefab.transform.rotation, transform);

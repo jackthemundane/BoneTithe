@@ -7,7 +7,7 @@ public class LevelData
 
     public MazeGrid Grid { get; private set; }
     public Vector2Int PlayerStart { get; private set; }
-    public List<Vector2Int> TreasurePositions { get; private set; }
+    public List<Vector2Int> AuraPositions { get; private set; }
     public List<Vector2Int> CryptPositions { get; private set; }
     public List<Vector2Int> ZombiePositions { get; private set; }
     public List<Vector2Int> KegPositions { get; private set; }
@@ -15,7 +15,7 @@ public class LevelData
     public LevelData(MazeGrid grid)
     {
         Grid = grid;
-        TreasurePositions = new List<Vector2Int>();
+        AuraPositions = new List<Vector2Int>();
         CryptPositions = new List<Vector2Int>();
         ZombiePositions = new List<Vector2Int>();
         KegPositions = new List<Vector2Int>();
@@ -28,9 +28,9 @@ public class LevelData
         PlayerStart = cell;
     }
 
-    public void AddTreasure(Vector2Int cell)
+    public void AddAura(Vector2Int cell)
     {
-        TreasurePositions.Add(cell);
+        AuraPositions.Add(cell);
     }
 
     public void AddCrypt(Vector2Int cell)

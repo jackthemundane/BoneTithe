@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
         if (context == null)
             return;
 
-        boneManager.OnTreasureCollected -= HandleBonesCollected;
+        boneManager.OnBoneCollected -= HandleBonesCollected;
 
         hud.Unsubscribe();
         readyPanelController.Unsubscribe();
@@ -121,7 +121,7 @@ public class GameManager : MonoBehaviour
 
         cryptManager.Initialize(context, level, playerTransform);
 
-        boneManager.OnTreasureCollected += HandleBonesCollected;
+        boneManager.OnBoneCollected += HandleBonesCollected;
 
         StartCoroutine(StartLevelSequence());
     }
@@ -236,7 +236,7 @@ public class GameManager : MonoBehaviour
             gameState.OnAuraChanged -= HandleAuraChanged;
         }
 
-        boneManager.OnTreasureCollected -= HandleBonesCollected;
+        boneManager.OnBoneCollected -= HandleBonesCollected;
     }
 
     private void HandlePlayerDied()

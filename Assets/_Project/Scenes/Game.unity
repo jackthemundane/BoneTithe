@@ -2476,7 +2476,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 426f82189ffcfc646ba14335eb71761f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreasureManager
-  treasurePrefab: {fileID: 8614431697636191267, guid: 0f6ab0e6fef664c4690c56dd80d7f87f, type: 3}
+  bonePrefab: {fileID: 8614431697636191267, guid: 0f6ab0e6fef664c4690c56dd80d7f87f, type: 3}
 --- !u!4 &155213557
 Transform:
   m_ObjectHideFlags: 0
@@ -6748,7 +6748,7 @@ GameObject:
   - component: {fileID: 390611231}
   - component: {fileID: 390611232}
   m_Layer: 5
-  m_Name: TreasureText
+  m_Name: BonesText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16967,8 +16967,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e736d6a895bd77141a97bf8bf21b8db6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudController
-  treasureText: {fileID: 390611232}
-  livesText: {fileID: 0}
+  bonesText: {fileID: 390611232}
   scoreText: {fileID: 2064469370}
   kegIndicator: {fileID: 1250139140}
   lifeIcons:

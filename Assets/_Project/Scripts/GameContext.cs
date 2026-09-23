@@ -4,7 +4,7 @@ public class GameContext
 {
     public MazeGrid Grid { get; }
     public MazeBuilder Builder { get; }
-    public BoneManager Treasure { get; }
+    public BoneManager Bones { get; }
     public AuraPickupManager AuraPickups { get; }
     public Vector2Int ExitCell { get; }
     public OccupantGrid Occupants { get; }
@@ -14,7 +14,7 @@ public class GameContext
     public GameContext(
         MazeGrid grid,
         MazeBuilder builder,
-        BoneManager treasure,
+        BoneManager bone,
         AuraPickupManager auraPickups,
         Vector2Int exitCell,
         OccupantGrid occupants,
@@ -23,7 +23,7 @@ public class GameContext
     {
         Grid = grid;
         Builder = builder;
-        Treasure = treasure;
+        Bones = bone;
         AuraPickups = auraPickups;
         ExitCell = exitCell;
         Occupants = occupants;

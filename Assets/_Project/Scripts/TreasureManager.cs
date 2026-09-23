@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class BoneManager : MonoBehaviour
 {
-    [SerializeField] private GameObject treasurePrefab;
+    [SerializeField] private GameObject bonePrefab;
 
-    private Dictionary<Vector2Int, GameObject> treasures = new Dictionary<Vector2Int, GameObject>();
+    private Dictionary<Vector2Int, GameObject> bones = new Dictionary<Vector2Int, GameObject>();
 
-    public event Action OnTreasureCollected;
+    public event Action OnBoneCollected;
 
     public int TotalCount { get; private set; }
     public int CollectedCount { get; private set; }
@@ -27,21 +27,21 @@ public class BoneManager : MonoBehaviour
                 if (level.Grid.GetCellType(cell) == CellType.KegShed)
                     continue;
 
-                if (level.TreasurePositions.Contains(cell))
+                if (level.AuraPositions.Contains(cell))
                     continue;
 
                 if (level.KegPositions.Contains(cell))
                     continue;
 
                 Vector3 position = level.Grid.GridToWorld(cell) + Vector3.up * 0.5f;
-                GameObject treasure = Instantiate(treasurePrefab, position, treasurePrefab.transform.rotation, transform);
-                treasure.name = $"Bone_{cell.x}_{cell.y}";
+                GameObject bone = Instantiate(bonePrefab, position, bonePrefab.transform.rotation, transform);
+                bone.name = $"Bone_{cell.x}_{cell.y}";
 
-                treasures[cell] = treasure;
+                bones[cell] = bone;
             }
         }
 
-        TotalCount = treasures.Count;
+        TotalCount = bones.Count;
     }
 
     public void Clear()
@@ -49,7 +49,7 @@ public class BoneManager : MonoBehaviour
         for (int i = transform.childCount - 1; i >= 0; i--)
             Destroy(transform.GetChild(i).gameObject);
 
-        treasures.Clear();
+        bones.Clear();
 
         TotalCount = 0;
         CollectedCount = 0;
@@ -57,14 +57,14 @@ public class BoneManager : MonoBehaviour
 
     public bool TryCollect(Vector2Int cell)
     {
-        if (!treasures.TryGetValue(cell, out GameObject treasure))
+        if (!bones.TryGetValue(cell, out GameObject bone))
             return false;
 
-        Destroy(treasure);
-        treasures.Remove(cell);
+        Destroy(bone);
+        bones.Remove(cell);
         CollectedCount++;
 
-        OnTreasureCollected?.Invoke();
+        OnBoneCollected?.Invoke();
 
         return true;
     }

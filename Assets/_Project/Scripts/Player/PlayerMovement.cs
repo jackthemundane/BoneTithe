@@ -33,22 +33,7 @@ public class PlayerMovement : MonoBehaviour
         context.Occupants.Set(startCell, OccupantType.Player);
     }
 
-    public void ResetToStart(Vector2Int startCell)
-    {
 
-        context.Occupants.Clear(currentCell);
-        context.Occupants.Clear(targetCell);
-
-        currentCell = startCell;
-        targetCell = startCell;
-        isMoving = false;
-
-        currentDirection = Vector2Int.zero;
-        queuedDirection = Vector2Int.zero;
-
-        transform.position = context.Grid.GridToWorld(startCell);
-        context.Occupants.Set(startCell, OccupantType.Player);
-    }
 
     public float PlayDeath()
     {
@@ -217,11 +202,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnArrive()
     {
-        if (context.Treasure.TryCollect(currentCell))
+        if (context.Bones.TryCollect(currentCell))
         {
             AudioManager.Instance.PlayBonePickup();
 
-            if (context.Treasure.CollectedCount >= context.Treasure.TotalCount)
+            if (context.Bones.CollectedCount >= context.Bones.TotalCount)
             {
                 context.Grid.SetCellType(context.ExitCell, CellType.ExitOpen);
                 context.Builder.ReplaceTile(context.ExitCell);
