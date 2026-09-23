@@ -3924,8 +3924,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   bonePickup:
   - {fileID: 8300000, guid: 2c5b6df25c91a5249b33c2b2ecad1f15, type: 3}
-  auraActivate: {fileID: 8300000, guid: 04233827d5358ba438763d1e62ce57d1, type: 3}
-  auraWarning: {fileID: 8300000, guid: e441d38e16f62d241ab0e31a5299ac96, type: 3}
+  auraActivate: {fileID: 8300000, guid: 1fa2536d43199c34facb1238db72ae1a, type: 3}
+  auraWarning: {fileID: 0}
   auraEnd: {fileID: 0}
   kegExplode: {fileID: 8300000, guid: 64bbb500fdefd5e49b3f683f930a5851, type: 3}
   kegExplodeVolume: 1
