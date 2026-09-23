@@ -75,19 +75,6 @@ public class CryptManager : MonoBehaviour
             if (crypt.Tick(Time.deltaTime, firstSpawnDelay, spawnInterval, maxEnemiesPerCrypt))
                 TrySpawn(crypt);
         }
-
-        // TEMPORARY — cheat mode, hit k to aura
-        if (Keyboard.current != null && Keyboard.current.kKey.wasPressedThisFrame)
-        {
-            if (context.State.AuraActive)
-                context.State.EndAura();
-            else
-                context.State.ActivateAura();
-        }
-
-        // TEMPORARY — cheat mode, hit l to complete level
-        if (Keyboard.current != null && Keyboard.current.lKey.wasPressedThisFrame)
-            context.State.CompleteLevel();
     }
 
     private void TrySpawn(Crypt crypt)

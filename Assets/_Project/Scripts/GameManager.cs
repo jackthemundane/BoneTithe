@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform placedKegParent;
     [SerializeField] private LevelCompleteController levelCompleteController;
     [SerializeField] private float levelCompleteDuration = 2f;
+    [SerializeField] private DebugControls debugControls;
 
     private LevelData level;
     private GameContext context;
@@ -113,6 +114,7 @@ public class GameManager : MonoBehaviour
         pauseController.Initialize(context);
         readyPanelController.Initialize(context);
         toastController.Initialize(context);
+        debugControls.Initialize(context);
 
         SpawnPlayer();
         PlaceStartingEnemies();
