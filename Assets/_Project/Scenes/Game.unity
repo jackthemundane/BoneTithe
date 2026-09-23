@@ -2458,7 +2458,7 @@ GameObject:
   - component: {fileID: 155213557}
   - component: {fileID: 155213556}
   m_Layer: 0
-  m_Name: Treasure
+  m_Name: Bones
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22342,7 +22342,7 @@ MonoBehaviour:
   playerPrefab: {fileID: 3347511299877719797, guid: 95ae4e19e9db32c4a8d7a2a853003b9f, type: 3}
   playerStartCell: {x: 1, y: 1}
   followCamera: {fileID: 385905765}
-  treasureManager: {fileID: 155213556}
+  boneManager: {fileID: 155213556}
   cryptManager: {fileID: 1266696578}
   hud: {fileID: 1126387229}
   gameOverController: {fileID: 175368157}
@@ -22373,7 +22373,7 @@ MonoBehaviour:
   gameCompleteController: {fileID: 1626482628}
   startingLives: 3
   deathPauseDuration: 1.5
-  pointsPerTreasure: 100
+  pointsPerBone: 100
   startingEnemyPrefab: {fileID: 7871030772599379728, guid: 8c87b8dd94b5ac14aaa86bb7845bfa81, type: 3}
   enemyParent: {fileID: 1730679569}
   auraDuration: 8

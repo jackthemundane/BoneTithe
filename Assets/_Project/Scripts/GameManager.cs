@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Vector2Int playerStartCell = new Vector2Int(1, 1);
     [SerializeField] private CinemachineCamera followCamera;
-    [SerializeField] private TreasureManager treasureManager;
+    [SerializeField] private BoneManager boneManager;
     [SerializeField] private CryptManager cryptManager;
     [SerializeField] private HudController hud;
     [SerializeField] private GameOverController gameOverController;
@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameCompleteController gameCompleteController;
     [SerializeField] private int startingLives = 3;
     [SerializeField] private float deathPauseDuration = 1.5f;
-    [SerializeField] private int pointsPerTreasure = 100;
+    [SerializeField] private int pointsPerBone = 100;
     [SerializeField] private GameObject startingEnemyPrefab;
     [SerializeField] private Transform enemyParent;
     [SerializeField] private float auraDuration = 8f;
@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
         if (context == null)
             return;
 
-        treasureManager.OnTreasureCollected -= HandleTreasureCollected;
+        boneManager.OnTreasureCollected -= HandleBonesCollected;
 
         hud.Unsubscribe();
         readyPanelController.Unsubscribe();
@@ -93,7 +93,7 @@ public class GameManager : MonoBehaviour
         currentLevelIndex = index;
 
         builder.Clear();
-        treasureManager.Clear();
+        boneManager.Clear();
         cryptManager.Clear();
         auraPickupManager.Clear();
 
@@ -103,12 +103,12 @@ public class GameManager : MonoBehaviour
         level = MazeLoader.Load(levelFiles[index]);
 
         builder.Build(level.Grid);
-        treasureManager.Spawn(level);
+        boneManager.Spawn(level);
         auraPickupManager.Spawn(level);
 
         OccupantGrid occupants = new OccupantGrid(level.Grid.Width, level.Grid.Height);
 
-        context = new GameContext(level.Grid, builder, treasureManager, auraPickupManager, level.ExitCell, occupants, cryptManager, gameState);
+        context = new GameContext(level.Grid, builder, boneManager, auraPickupManager, level.ExitCell, occupants, cryptManager, gameState);
 
         hud.Initialize(context);
         pauseController.Initialize(context);
@@ -121,7 +121,7 @@ public class GameManager : MonoBehaviour
 
         cryptManager.Initialize(context, level, playerTransform);
 
-        treasureManager.OnTreasureCollected += HandleTreasureCollected;
+        boneManager.OnTreasureCollected += HandleBonesCollected;
 
         StartCoroutine(StartLevelSequence());
     }
@@ -236,7 +236,7 @@ public class GameManager : MonoBehaviour
             gameState.OnAuraChanged -= HandleAuraChanged;
         }
 
-        treasureManager.OnTreasureCollected -= HandleTreasureCollected;
+        boneManager.OnTreasureCollected -= HandleBonesCollected;
     }
 
     private void HandlePlayerDied()
@@ -296,9 +296,9 @@ public class GameManager : MonoBehaviour
         gameState.FinishCountdown();
     }
 
-    private void HandleTreasureCollected()
+    private void HandleBonesCollected()
     {
-        context.State.AddScore(pointsPerTreasure);
+        context.State.AddScore(pointsPerBone);
     }
 
     private void HandleAuraChanged()

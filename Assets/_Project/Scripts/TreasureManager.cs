@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TreasureManager : MonoBehaviour
+public class BoneManager : MonoBehaviour
 {
     [SerializeField] private GameObject treasurePrefab;
 
@@ -23,8 +23,8 @@ public class TreasureManager : MonoBehaviour
 
                 if (!level.Grid.IsWalkable(cell))
                     continue;
-                
-                  if (level.Grid.GetCellType(cell) == CellType.KegShed)
+
+                if (level.Grid.GetCellType(cell) == CellType.KegShed)
                     continue;
 
                 if (level.TreasurePositions.Contains(cell))
