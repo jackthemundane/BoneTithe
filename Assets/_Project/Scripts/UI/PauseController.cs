@@ -42,6 +42,18 @@ public class PauseController : MonoBehaviour
         Time.timeScale = isPaused ? 0f : 1f;
         AudioListener.pause = isPaused;
 
+        if (context != null)
+        {
+            if (isPaused)
+            {
+                context.State.BeginCountdown();
+            }
+            else
+            {
+                context.State.FinishCountdown();
+            }
+        }
+
         if (isPaused)
             EventSystem.current.SetSelectedGameObject(firstSelectedOnPause);
     }

@@ -85,18 +85,24 @@ public class CryptManager : MonoBehaviour
         {
             Vector2Int neighbour = crypt.Cell + offset;
 
-            if (!context.Grid.IsWalkable(neighbour))
+            if (!context.Grid.IsWalkableByEnemy(neighbour))
+            {
                 continue;
+            }
 
 
             if (context.Occupants.Get(neighbour) != OccupantType.None)
+            {
                 continue;
+            }
 
             candidates.Add(neighbour);
         }
 
         if (candidates.Count == 0)
+        {
             return;
+        }
 
         Vector2Int spawnCell = candidates[Random.Range(0, candidates.Count)];
 

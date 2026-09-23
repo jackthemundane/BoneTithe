@@ -245,6 +245,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void TryDropKeg()
     {
+        if (!context.State.IsReady)
+        {
+            return;
+        }
+
         if (!context.State.HasKeg)
             return;
 

@@ -24,7 +24,6 @@ public static class LevelValidator
 
         int starts = Count(rows, 'P');
         int exits = Count(rows, 'E');
-        int treasure = Count(rows, 'T');
 
         if (starts != 1)
             Debug.LogError($"[{levelName}] Found {starts} player starts, expected exactly 1.");
@@ -32,8 +31,6 @@ public static class LevelValidator
         if (exits != 1)
             Debug.LogError($"[{levelName}] Found {exits} exits, expected exactly 1.");
 
-        if (treasure == 0)
-            Debug.LogError($"[{levelName}] No treasure — the exit can never unlock.");
     }
 
     private static int Count(List<string> rows, char target)

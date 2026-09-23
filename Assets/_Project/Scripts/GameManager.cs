@@ -129,8 +129,9 @@ public class GameManager : MonoBehaviour
     private IEnumerator StartLevelSequence()
     {
         if (!SkipIntros && currentLevelIndex < levelIntros.Length && !string.IsNullOrWhiteSpace(levelIntros[currentLevelIndex].title))
+        {
             yield return levelIntroController.Show(levelIntros[currentLevelIndex]);
-        Debug.Log($"StartLevelSequence: SkipIntros = {SkipIntros}");
+        }
 
         yield return ReadySequence();
     }

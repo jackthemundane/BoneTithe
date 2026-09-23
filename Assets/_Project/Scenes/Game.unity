@@ -16620,7 +16620,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Restart
+  m_text: Restart Run
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bc00d7222024e6141ba3fd4115668e63, type: 2}
   m_sharedMaterial: {fileID: -3739145646973661105, guid: bc00d7222024e6141ba3fd4115668e63, type: 2}
@@ -25196,7 +25196,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Restart
+  m_text: Restart Run
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bc00d7222024e6141ba3fd4115668e63, type: 2}
   m_sharedMaterial: {fileID: -3739145646973661105, guid: bc00d7222024e6141ba3fd4115668e63, type: 2}
@@ -25325,7 +25325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b66220727d1876645ab540ae9a37cf62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebugControls
-  enableCheats: 0
+  enableCheats: 1
 --- !u!1001 &1847572461
 PrefabInstance:
   m_ObjectHideFlags: 0

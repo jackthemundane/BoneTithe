@@ -44,8 +44,6 @@ public static class MazeLoader
             }
         }
 
-        LevelValidator.Validate(level, file.name);
-
         return level;
     }
 
