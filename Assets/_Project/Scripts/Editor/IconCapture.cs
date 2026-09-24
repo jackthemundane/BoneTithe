@@ -5,11 +5,22 @@ using UnityEngine;
 public class IconCapture
 {
     private const int Size = 512;
-    private const string FileName = "Icon_Lantern_UnLit.png";
 
     [MenuItem("Tools/Capture Icon")]
     private static void Capture()
     {
+
+        string path = EditorUtility.SaveFilePanelInProject(
+            "Save Icon",
+            "Icon_New",
+            "png",
+            "Choose where to save the icon");
+
+        if (string.IsNullOrEmpty(path))
+        {
+            return;
+        }
+
         Camera camera = Camera.main;
 
         RenderTexture target = new RenderTexture(Size, Size, 24, RenderTextureFormat.ARGB32);
@@ -29,7 +40,6 @@ public class IconCapture
         string folder = Path.Combine(Application.dataPath, "_Project/Art/Icons");
         Directory.CreateDirectory(folder);
 
-        string path = Path.Combine(folder, FileName);
         File.WriteAllBytes(path, image.EncodeToPNG());
 
         Object.DestroyImmediate(image);

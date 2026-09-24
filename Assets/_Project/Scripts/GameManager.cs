@@ -307,11 +307,6 @@ public class GameManager : MonoBehaviour
         {
             auraTimer = auraDuration;
             warningPlayed = false;
-            AudioManager.Instance.PlayAuraActivate();
-        }
-        else
-        {
-            AudioManager.Instance.PlayAuraEnd();
         }
     }
 }
