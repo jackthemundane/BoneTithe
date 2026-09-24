@@ -33,6 +33,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private LevelCompleteController levelCompleteController;
     [SerializeField] private float levelCompleteDuration = 2f;
     [SerializeField] private DebugControls debugControls;
+    [SerializeField] private CinemachineCamera exitCamera;
+    [SerializeField] private Transform exitFocus;
+    [SerializeField] private float exitBlendTime = 1f;
+    [SerializeField] private float exitHoldTime = 1.5f;
 
     private LevelData level;
     private GameContext context;
@@ -133,7 +137,7 @@ public class GameManager : MonoBehaviour
             yield return levelIntroController.Show(levelIntros[currentLevelIndex]);
         }
 
-        yield return ReadySequence();
+        yield return ReadySequence(true);
     }
 
     private void HandleLevelComplete()
@@ -287,13 +291,28 @@ public class GameManager : MonoBehaviour
         gameOverController.Show();
     }
 
-    private IEnumerator ReadySequence()
+    private IEnumerator ReadySequence(bool showExit = false)
     {
         gameState.BeginCountdown();
+
+        if (showExit)
+        {
+            yield return ShowExit();
+        }
 
         yield return new WaitForSeconds(readyDuration);
 
         gameState.FinishCountdown();
+    }
+
+    private IEnumerator ShowExit()
+    {
+        exitFocus.position = level.Grid.GridToWorld(level.ExitCell);
+        exitCamera.gameObject.SetActive(true);
+
+        yield return new WaitForSeconds(exitBlendTime + exitHoldTime);
+
+        exitCamera.gameObject.SetActive(false);
     }
 
     private void HandleBonesCollected()
