@@ -10388,7 +10388,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6733606082485080059, guid: f2ba0b4483a398b4daaeea9a42f18916, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3290371994517517047}
   m_SourcePrefab: {fileID: 100100000, guid: f2ba0b4483a398b4daaeea9a42f18916, type: 3}
 --- !u!4 &1405986773107844343 stripped
 Transform:
@@ -10400,3 +10403,19 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6733606082485080059, guid: f2ba0b4483a398b4daaeea9a42f18916, type: 3}
   m_PrefabInstance: {fileID: 5024418664034808246}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3290371994517517047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785889637366890061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d96e83051f09ce46870929276fa941d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KegSwing
+  swingAngle: 8
+  swingSpeed: 10
+  settleSpeed: 6
+  swingAxis: {x: 0, y: 0, z: 1}
