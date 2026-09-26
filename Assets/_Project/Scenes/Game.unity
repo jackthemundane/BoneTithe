@@ -6921,7 +6921,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: f0bfa307349681d439b8df7492a6a477, type: 2}
+  sharedProfile: {fileID: 0}
 --- !u!1001 &394238406
 PrefabInstance:
   m_ObjectHideFlags: 0

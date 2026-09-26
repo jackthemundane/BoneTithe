@@ -16,14 +16,20 @@ public class PauseController : MonoBehaviour
     {
         bool pausePressed = false;
 
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current != null && (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.pKey.wasPressedThisFrame))
+        {
             pausePressed = true;
+        }
 
         if (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame)
+        {
             pausePressed = true;
+        }
 
         if (pausePressed)
+        {
             TogglePause();
+        }
     }
 
     public void Initialize(GameContext gameContext)

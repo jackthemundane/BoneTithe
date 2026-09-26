@@ -6,10 +6,16 @@ public class MainMenuController : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "Game";
     [SerializeField] private GameObject firstSelected;
+    [SerializeField] private GameObject quitButton;
 
     void Start()
     {
         EventSystem.current.SetSelectedGameObject(firstSelected);
+
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            quitButton.SetActive(false);
+        }
     }
 
     public void StartGame()
