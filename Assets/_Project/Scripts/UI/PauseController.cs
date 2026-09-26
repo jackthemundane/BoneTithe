@@ -34,7 +34,15 @@ public class PauseController : MonoBehaviour
     public void TogglePause()
     {
         if (context != null && (context.State.Lives <= 0 || context.State.IsDying))
+        {
             return;
+        }
+
+        // TEMP until GamePhase: don't open pause over another frozen screen
+        if (!isPaused && Time.timeScale == 0f)
+        {
+            return;
+        }
 
         isPaused = !isPaused;
 
@@ -44,18 +52,13 @@ public class PauseController : MonoBehaviour
 
         if (context != null)
         {
-            if (isPaused)
-            {
-                context.State.BeginCountdown();
-            }
-            else
-            {
-                context.State.FinishCountdown();
-            }
+            context.State.SetPaused(isPaused);
         }
 
         if (isPaused)
+        {
             EventSystem.current.SetSelectedGameObject(firstSelectedOnPause);
+        }
     }
 
     public void Resume()

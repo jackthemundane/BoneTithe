@@ -103,6 +103,7 @@ public class GameManager : MonoBehaviour
 
         ClearPlacedKegs();
         ClearStartingEnemies();
+        gameState.EndAura();
 
         level = MazeLoader.Load(levelFiles[index]);
 

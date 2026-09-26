@@ -45,6 +45,5 @@ public class IconCapture
         Object.DestroyImmediate(image);
 
         AssetDatabase.Refresh();
-        Debug.Log($"Saved {path}");
     }
 }

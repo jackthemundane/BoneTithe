@@ -22,7 +22,6 @@ public class GameOverController : MonoBehaviour
     public void Restart()
     {
         GameManager.SkipIntros = true;
-        Debug.Log("Restart: SkipIntros = true");
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }

@@ -18,6 +18,7 @@ public class GameState
     public bool AuraActive { get; private set; }
     public bool HasKeg { get; private set; }
     public int LastLevelScore { get; private set; }
+    public bool IsPaused { get; private set; }
 
     private int bankedScore;
     private int levelScore;
@@ -56,6 +57,11 @@ public class GameState
     {
         levelScore = 0;
         OnScoreChanged?.Invoke();
+    }
+
+    public void SetPaused(bool paused)
+    {
+        IsPaused = paused;
     }
 
     public void BankLevelScore()

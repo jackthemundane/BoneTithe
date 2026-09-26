@@ -33,8 +33,6 @@ public class PlayerMovement : MonoBehaviour
         context.Occupants.Set(startCell, OccupantType.Player);
     }
 
-
-
     public float PlayDeath()
     {
         if (animator == null || dieClip == null)
@@ -52,6 +50,11 @@ public class PlayerMovement : MonoBehaviour
 
         if (!context.State.IsReady)
             return;
+
+        if (context.State.IsPaused)
+        {
+            return;
+        }
 
         if (isMoving)
             ContinueMove();
