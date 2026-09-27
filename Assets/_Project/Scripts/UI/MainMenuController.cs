@@ -7,6 +7,7 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private string gameSceneName = "Game";
     [SerializeField] private GameObject firstSelected;
     [SerializeField] private GameObject quitButton;
+    [SerializeField] private string battleSceneName = "Battle";
 
     void Start()
     {
@@ -21,6 +22,11 @@ public class MainMenuController : MonoBehaviour
     public void StartGame()
     {
         SceneManager.LoadScene(gameSceneName);
+    }
+
+    public void StartBattle()
+    {
+        SceneManager.LoadScene(battleSceneName);
     }
 
     public void QuitGame()

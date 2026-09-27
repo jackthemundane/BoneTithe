@@ -4,6 +4,7 @@ using UnityEngine;
 public class LevelData
 {
     public Vector2Int ExitCell { get; private set; }
+    private readonly Vector2Int[] battleStarts = new Vector2Int[2];
 
     public MazeGrid Grid { get; private set; }
     public Vector2Int PlayerStart { get; private set; }
@@ -21,6 +22,16 @@ public class LevelData
         KegPositions = new List<Vector2Int>();
 
         PlayerStart = Vector2Int.one;
+    }
+
+    public Vector2Int GetBattleStart(int playerIndex)
+    {
+        return battleStarts[playerIndex];
+    }
+
+    public void SetBattleStart(int playerIndex, Vector2Int cell)
+    {
+        battleStarts[playerIndex] = cell;
     }
 
     public void SetPlayerStart(Vector2Int cell)

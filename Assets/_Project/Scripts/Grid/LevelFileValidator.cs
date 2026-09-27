@@ -23,10 +23,15 @@ public static class LevelFileValidator
 
         int starts = Count(rows, 'P');
         int exits = Count(rows, 'E');
+        int playerOne = Count(rows, '1');
+        int playerTwo = Count(rows, '2');
 
-        if (starts != 1)
+        bool singlePlayer = starts == 1 && playerOne == 0 && playerTwo == 0;
+        bool battle = starts == 0 && playerOne == 1 && playerTwo == 1;
+
+        if (!singlePlayer && !battle)
         {
-            Debug.LogError($"[{levelName}] Found {starts} player starts, expected exactly 1.");
+            Debug.LogError($"[{levelName}] Needs one 'P' (single player) or one '1' and one '2' (battle). Found P={starts}, 1={playerOne}, 2={playerTwo}.");
         }
 
         if (exits != 1)

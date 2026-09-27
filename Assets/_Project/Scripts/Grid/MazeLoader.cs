@@ -80,6 +80,16 @@ public static class MazeLoader
             case 'K':
                 maze.SetCellType(cell, CellType.KegShed);
                 return;
+
+            case '1':
+                maze.SetCellType(cell, CellType.Floor);
+                level.SetBattleStart(0, cell);
+                return;
+
+            case '2':
+                maze.SetCellType(cell, CellType.Floor);
+                level.SetBattleStart(1, cell);
+                return;
         }
 
         // Otherwise it's terrain
