@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class GameContext
 {
@@ -10,6 +11,7 @@ public class GameContext
     public OccupantGrid Occupants { get; }
     public GameState State { get; }
     public CryptManager Crypts { get; }
+    public HashSet<Vector2Int> KegCells { get; } = new HashSet<Vector2Int>();
 
     public GameContext(
         MazeGrid grid,

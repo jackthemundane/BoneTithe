@@ -48,6 +48,7 @@ public class BattleManager : MonoBehaviour
         movement.SetInput(CreateInput(playerIndex));
         movement.SetKegParent(placedKegParent);
         movement.OnCollectedBone += () => players[playerIndex].AddScore(pointsPerBone);
+        movement.EnableUnlimitedKegs();
 
         player.GetComponent<PlayerAuraVisual>().Initialize(context);
     }
@@ -59,6 +60,6 @@ public class BattleManager : MonoBehaviour
             return new KeyboardSchemeInput(Key.W, Key.S, Key.A, Key.D, Key.Space);
         }
 
-        return new KeyboardSchemeInput(Key.UpArrow, Key.DownArrow, Key.LeftArrow, Key.RightArrow, Key.RightCtrl);
+        return new KeyboardSchemeInput(Key.UpArrow, Key.DownArrow, Key.LeftArrow, Key.RightArrow, Key.Enter);
     }
 }

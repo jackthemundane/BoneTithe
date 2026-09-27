@@ -19,6 +19,8 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
     private IPlayerInput inputSource = new DefaultPlayerInput();
     public event System.Action OnCollectedBone;
+    private bool unlimitedKegs;
+    private PlacedKeg activeKeg;
 
     void Awake()
     {
@@ -81,10 +83,14 @@ public class PlayerMovement : MonoBehaviour
         if (!continuousMovement)
         {
             if (input == Vector2Int.zero)
+            {
                 return;
+            }
 
             if (TryMove(input))
+            {
                 currentDirection = input;
+            }
 
             return;
         }
@@ -103,7 +109,9 @@ public class PlayerMovement : MonoBehaviour
 
         // Otherwise keep going the way we were
         if (currentDirection != Vector2Int.zero && TryMove(currentDirection))
+        {
             return;
+        }
 
         // Blocked both ways — stop
         currentDirection = Vector2Int.zero;
@@ -114,7 +122,14 @@ public class PlayerMovement : MonoBehaviour
         Vector2Int desired = currentCell + direction;
 
         if (!context.Grid.IsWalkable(desired))
+        {
             return false;
+        }
+
+        if (context.KegCells.Contains(desired))
+        {
+            return false;
+        }
 
         targetCell = desired;
         isMoving = true;
@@ -190,7 +205,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void TryDropKeg()
     {
-        if (!context.State.HasKeg)
+        if (!CanDropKeg())
         {
             return;
         }
@@ -202,6 +217,11 @@ public class PlayerMovement : MonoBehaviour
 
         Vector2Int dropCell = ResolveDropCell();
 
+        if (context.KegCells.Contains(dropCell))
+        {
+            return;
+        }
+
         Vector3 position = context.Grid.GridToWorld(dropCell);
 
         GameObject keg = Instantiate(placedKegPrefab, position, placedKegPrefab.transform.rotation, kegParent);
@@ -210,7 +230,12 @@ public class PlayerMovement : MonoBehaviour
         PlacedKeg placed = keg.GetComponent<PlacedKeg>();
         placed.Initialize(context, dropCell, transform);
 
-        context.State.SpendKeg();
+        activeKeg = placed;
+
+        if (!unlimitedKegs)
+        {
+            context.State.SpendKeg();
+        }
     }
 
     private Vector2Int ResolveDropCell()
@@ -246,5 +271,20 @@ public class PlayerMovement : MonoBehaviour
 
         context.Occupants.Clear(currentCell);
         context.Occupants.Clear(targetCell);
+    }
+
+    public void EnableUnlimitedKegs()
+    {
+        unlimitedKegs = true;
+    }
+
+    private bool CanDropKeg()
+    {
+        if (activeKeg != null)
+        {
+            return false;
+        }
+
+        return unlimitedKegs || context.State.HasKeg;
     }
 }

@@ -27,6 +27,7 @@ public class PlacedKeg : MonoBehaviour
         cell = startCell;
         playerTransform = player;
         timer = fuseDuration;
+        context.KegCells.Add(cell);
     }
 
     void Update()
@@ -105,5 +106,15 @@ public class PlacedKeg : MonoBehaviour
         foreach (EnemyMovement enemy in enemies)
             if (enemy.CurrentCell == target)
                 enemy.Die();
+    }
+
+    void OnDestroy()
+    {
+        if (context == null)
+        {
+            return;
+        }
+
+        context.KegCells.Remove(cell);
     }
 }
