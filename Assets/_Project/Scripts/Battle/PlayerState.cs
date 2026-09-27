@@ -11,4 +11,12 @@ public class PlayerState
         Score += amount;
         OnScoreChanged?.Invoke();
     }
+
+    public int TakeAll()
+    {
+        int taken = Score;
+        Score = 0;
+        OnScoreChanged?.Invoke();
+        return taken;
+    }
 }

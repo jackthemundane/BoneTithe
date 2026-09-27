@@ -1,5 +1,6 @@
 using Unity.Cinemachine;
 using UnityEngine.InputSystem;
+using System.Collections;
 using UnityEngine;
 
 public class BattleManager : MonoBehaviour
@@ -14,10 +15,13 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private CinemachineCamera followCamera;
     [SerializeField] private BattleHudController hud;
     [SerializeField] private int pointsPerBone = 100;
+    [SerializeField] private BonePileManager bonePiles;
+    [SerializeField] private float respawnDelay = 3f;
 
     private LevelData level;
     private GameContext context;
     private readonly PlayerState[] players = { new PlayerState(), new PlayerState() };
+    private readonly PlayerMovement[] movements = new PlayerMovement[2];
 
     void Start()
     {
@@ -31,6 +35,7 @@ public class BattleManager : MonoBehaviour
 
         context = new GameContext(level.Grid, builder, boneManager, auraPickupManager, level.ExitCell, occupants, cryptManager, state);
 
+        bonePiles.Initialize(level.Grid);
         SpawnPlayer(0);
         SpawnPlayer(1);
         hud.Initialize(players);
@@ -49,6 +54,8 @@ public class BattleManager : MonoBehaviour
         movement.SetKegParent(placedKegParent);
         movement.OnCollectedBone += () => players[playerIndex].AddScore(pointsPerBone);
         movement.EnableUnlimitedKegs();
+        movements[playerIndex] = movement;
+        movement.OnArrived += cell => HandleArrived(playerIndex, cell);
 
         player.GetComponent<PlayerAuraVisual>().Initialize(context);
 
@@ -68,7 +75,42 @@ public class BattleManager : MonoBehaviour
 
     private void HandleBlasted(int victimIndex, PlayerMovement owner)
     {
-        string ownerName = owner != null ? owner.name : "nobody";
-        Debug.Log($"P{victimIndex + 1} was blasted by {ownerName}");
+        PlayerMovement victim = movements[victimIndex];
+
+        if (victim == null)
+        {
+            return;
+        }
+
+        movements[victimIndex] = null;
+
+        Vector2Int cell = level.Grid.WorldToGrid(victim.transform.position);
+        int dropped = players[victimIndex].TakeAll();
+
+        if (dropped > 0)
+        {
+            bonePiles.Drop(cell, dropped);
+        }
+
+        victim.enabled = false;
+        float deathLength = victim.PlayDeath();
+        Destroy(victim.gameObject, deathLength);
+
+        StartCoroutine(RespawnAfterDelay(victimIndex));
     }
+
+    private void HandleArrived(int playerIndex, Vector2Int cell)
+    {
+        if (bonePiles.TryCollect(cell, out int value))
+        {
+            players[playerIndex].AddScore(value);
+        }
+    }
+
+    private IEnumerator RespawnAfterDelay(int playerIndex)
+    {
+        yield return new WaitForSeconds(respawnDelay);
+        SpawnPlayer(playerIndex);
+    }
+
 }

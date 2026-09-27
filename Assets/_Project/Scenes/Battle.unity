@@ -22671,6 +22671,8 @@ MonoBehaviour:
   followCamera: {fileID: 385905765}
   hud: {fileID: 1085190414}
   pointsPerBone: 100
+  bonePiles: {fileID: 1905292630}
+  respawnDelay: 3
 --- !u!1001 &1611103085
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23369,6 +23371,7 @@ Transform:
   - {fileID: 1793312515}
   - {fileID: 1771202718}
   - {fileID: 978766754}
+  - {fileID: 1905292629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1652299281 stripped
@@ -26126,6 +26129,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6611cdea3a245854b8625966703e0e47, type: 3}
+--- !u!1 &1905292628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1905292629}
+  - component: {fileID: 1905292630}
+  m_Layer: 0
+  m_Name: BonePiles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1905292629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905292628}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1647525534}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1905292630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905292628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 862c6a563bbfb2a4e916850963694fb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BonePileManager
+  pilePrefab: {fileID: 3372480061745109743, guid: 1a1c72d5da24afd489f4b9162618e7ef, type: 3}
 --- !u!1001 &1907845067
 PrefabInstance:
   m_ObjectHideFlags: 0

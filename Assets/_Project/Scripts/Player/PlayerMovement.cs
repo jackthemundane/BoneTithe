@@ -22,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     private bool unlimitedKegs;
     private PlacedKeg activeKeg;
     public event System.Action<PlayerMovement> OnBlasted;
+    public event System.Action<Vector2Int> OnArrived;
 
     void Awake()
     {
@@ -177,6 +178,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnArrive()
     {
+        OnArrived?.Invoke(currentCell);
+
         if (context.Bones.TryCollect(currentCell))
         {
             OnCollectedBone?.Invoke();
