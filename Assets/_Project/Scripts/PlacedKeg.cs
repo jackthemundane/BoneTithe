@@ -10,7 +10,7 @@ public class PlacedKeg : MonoBehaviour
     private Vector2Int cell;
     private float timer;
     private bool hasExploded;
-    private Transform playerTransform;
+    private PlayerMovement owner;
 
     private static readonly Vector2Int[] BlastOffsets =
     {
@@ -21,12 +21,13 @@ public class PlacedKeg : MonoBehaviour
         Vector2Int.right
     };
 
-    public void Initialize(GameContext gameContext, Vector2Int startCell, Transform player)
+    public void Initialize(GameContext gameContext, Vector2Int startCell, PlayerMovement kegOwner)
     {
         context = gameContext;
         cell = startCell;
-        playerTransform = player;
+        owner = kegOwner;
         timer = fuseDuration;
+
         context.KegCells.Add(cell);
     }
 
@@ -51,14 +52,16 @@ public class PlacedKeg : MonoBehaviour
         AudioManager.Instance.PlayKegExplode();
 
         EnemyMovement[] enemies = FindObjectsByType<EnemyMovement>();
+        PlayerMovement[] players = FindObjectsByType<PlayerMovement>();
 
         foreach (Vector2Int offset in BlastOffsets)
-            ResolveCell(cell + offset, enemies);
-
+        {
+            ResolveCell(cell + offset, enemies, players);
+        }
         Destroy(gameObject);
     }
 
-    private void ResolveCell(Vector2Int target, EnemyMovement[] enemies)
+    private void ResolveCell(Vector2Int target, EnemyMovement[] enemies, PlayerMovement[] players)
     {
         if (!context.Grid.InBounds(target))
             return;
@@ -81,8 +84,8 @@ public class PlacedKeg : MonoBehaviour
 
         KillEnemyAt(target, enemies);
 
-        if (playerTransform != null && context.Grid.WorldToGrid(playerTransform.position) == target)
-            context.State.LoseLife();
+        KillEnemyAt(target, enemies);
+        BlastPlayersAt(target, players);
     }
 
     private void SpawnExplosionVFX(Vector2Int target)
@@ -116,5 +119,16 @@ public class PlacedKeg : MonoBehaviour
         }
 
         context.KegCells.Remove(cell);
+    }
+
+    private void BlastPlayersAt(Vector2Int target, PlayerMovement[] players)
+    {
+        foreach (PlayerMovement player in players)
+        {
+            if (context.Grid.WorldToGrid(player.transform.position) == target)
+            {
+                player.Blast(owner);
+            }
+        }
     }
 }

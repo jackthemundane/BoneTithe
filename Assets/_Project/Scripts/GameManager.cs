@@ -189,6 +189,7 @@ public class GameManager : MonoBehaviour
 
         PlayerMovement movement = player.GetComponent<PlayerMovement>();
         movement.Initialize(context, startCell);
+        movement.OnBlasted += _ => gameState.LoseLife();
 
         PlayerAuraVisual auraVisual = player.GetComponent<PlayerAuraVisual>();
         auraVisual.Initialize(context);

@@ -21,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     public event System.Action OnCollectedBone;
     private bool unlimitedKegs;
     private PlacedKeg activeKeg;
+    public event System.Action<PlayerMovement> OnBlasted;
 
     void Awake()
     {
@@ -228,7 +229,7 @@ public class PlayerMovement : MonoBehaviour
         keg.name = $"PlacedKeg_{dropCell.x}_{dropCell.y}";
 
         PlacedKeg placed = keg.GetComponent<PlacedKeg>();
-        placed.Initialize(context, dropCell, transform);
+        placed.Initialize(context, dropCell, this);
 
         activeKeg = placed;
 
@@ -286,5 +287,10 @@ public class PlayerMovement : MonoBehaviour
         }
 
         return unlimitedKegs || context.State.HasKeg;
+    }
+
+    public void Blast(PlayerMovement kegOwner)
+    {
+        OnBlasted?.Invoke(kegOwner);
     }
 }

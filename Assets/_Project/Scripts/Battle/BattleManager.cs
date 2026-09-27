@@ -51,6 +51,9 @@ public class BattleManager : MonoBehaviour
         movement.EnableUnlimitedKegs();
 
         player.GetComponent<PlayerAuraVisual>().Initialize(context);
+
+        player.name = $"Player{playerIndex + 1}";
+        movement.OnBlasted += owner => HandleBlasted(playerIndex, owner);
     }
 
     private static IPlayerInput CreateInput(int playerIndex)
@@ -61,5 +64,11 @@ public class BattleManager : MonoBehaviour
         }
 
         return new KeyboardSchemeInput(Key.UpArrow, Key.DownArrow, Key.LeftArrow, Key.RightArrow, Key.Enter);
+    }
+
+    private void HandleBlasted(int victimIndex, PlayerMovement owner)
+    {
+        string ownerName = owner != null ? owner.name : "nobody";
+        Debug.Log($"P{victimIndex + 1} was blasted by {ownerName}");
     }
 }
