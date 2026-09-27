@@ -12,9 +12,12 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private GameObject playerPrefab;
     [SerializeField] private Transform placedKegParent;
     [SerializeField] private CinemachineCamera followCamera;
+    [SerializeField] private BattleHudController hud;
+    [SerializeField] private int pointsPerBone = 100;
 
     private LevelData level;
     private GameContext context;
+    private readonly PlayerState[] players = { new PlayerState(), new PlayerState() };
 
     void Start()
     {
@@ -30,6 +33,7 @@ public class BattleManager : MonoBehaviour
 
         SpawnPlayer(0);
         SpawnPlayer(1);
+        hud.Initialize(players);
     }
 
     private void SpawnPlayer(int playerIndex)
@@ -43,9 +47,9 @@ public class BattleManager : MonoBehaviour
         movement.Initialize(context, startCell);
         movement.SetInput(CreateInput(playerIndex));
         movement.SetKegParent(placedKegParent);
+        movement.OnCollectedBone += () => players[playerIndex].AddScore(pointsPerBone);
 
         player.GetComponent<PlayerAuraVisual>().Initialize(context);
-
     }
 
     private static IPlayerInput CreateInput(int playerIndex)

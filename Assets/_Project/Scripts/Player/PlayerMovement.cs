@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2Int queuedDirection = Vector2Int.zero;
     private Animator animator;
     private IPlayerInput inputSource = new DefaultPlayerInput();
+    public event System.Action OnCollectedBone;
 
     void Awake()
     {
@@ -158,16 +159,11 @@ public class PlayerMovement : MonoBehaviour
             turnSpeed * Time.deltaTime);
     }
 
-
-
-
-
-
-
     private void OnArrive()
     {
         if (context.Bones.TryCollect(currentCell))
         {
+            OnCollectedBone?.Invoke();
             AudioManager.Instance.PlayBonePickup();
 
             if (context.Bones.CollectedCount >= context.Bones.TotalCount)
