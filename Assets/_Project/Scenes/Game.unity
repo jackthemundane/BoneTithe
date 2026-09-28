@@ -9627,7 +9627,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 60.000004
-    OrthographicSize: 8.5
+    OrthographicSize: 7
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
@@ -22445,7 +22445,7 @@ MonoBehaviour:
   - {fileID: 4900000, guid: c300b7bf1974af141893e9e33b3e6c8c, type: 3}
   - {fileID: 4900000, guid: 74e9928032e35014eaa8388e11b0195d, type: 3}
   builder: {fileID: 67190002}
-  playerPrefab: {fileID: 3347511299877719797, guid: 95ae4e19e9db32c4a8d7a2a853003b9f, type: 3}
+  playerPrefab: {fileID: 6253206636364778508, guid: a1042a541642ab546b280d062877843a, type: 3}
   playerStartCell: {x: 1, y: 1}
   followCamera: {fileID: 385905765}
   boneManager: {fileID: 155213556}
