@@ -19,6 +19,8 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private float respawnDelay = 3f;
     [SerializeField] private float gateCountdown = 60f;
     [SerializeField] private BattleResultController resultController;
+    [SerializeField] private CinemachineTargetGroup playerGroup;
+    [SerializeField] private float groupMemberRadius = 1.5f;
 
     private LevelData level;
     private GameContext context;
@@ -79,6 +81,8 @@ public class BattleManager : MonoBehaviour
         movements[playerIndex] = movement;
         movement.OnArrived += cell => HandleArrived(playerIndex, cell);
 
+        playerGroup.AddMember(player.transform, 1f, groupMemberRadius);
+
         player.GetComponent<PlayerAuraVisual>().Initialize(context);
 
         player.name = $"Player{playerIndex + 1}";
@@ -105,6 +109,7 @@ public class BattleManager : MonoBehaviour
         }
 
         movements[victimIndex] = null;
+        playerGroup.RemoveMember(victim.transform);
 
         Vector2Int cell = level.Grid.WorldToGrid(victim.transform.position);
         int dropped = players[victimIndex].TakeAll();
