@@ -4,8 +4,14 @@ using UnityEngine;
 public class BattleHudController : MonoBehaviour
 {
     [SerializeField] private TMP_Text[] scoreTexts;
+    [SerializeField] private TMP_Text timerText;
 
     private PlayerState[] players;
+
+    void Awake()
+    {
+        timerText.gameObject.SetActive(false);
+    }
 
     public void Initialize(PlayerState[] playerStates)
     {
@@ -38,5 +44,11 @@ public class BattleHudController : MonoBehaviour
         {
             player.OnScoreChanged -= Refresh;
         }
+    }
+
+    public void SetTimer(float secondsLeft)
+    {
+        timerText.gameObject.SetActive(true);
+        timerText.text = Mathf.CeilToInt(Mathf.Max(secondsLeft, 0f)).ToString();
     }
 }

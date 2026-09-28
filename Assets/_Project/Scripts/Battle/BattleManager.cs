@@ -17,11 +17,16 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private int pointsPerBone = 100;
     [SerializeField] private BonePileManager bonePiles;
     [SerializeField] private float respawnDelay = 3f;
+    [SerializeField] private float gateCountdown = 60f;
+    [SerializeField] private BattleResultController resultController;
 
     private LevelData level;
     private GameContext context;
     private readonly PlayerState[] players = { new PlayerState(), new PlayerState() };
     private readonly PlayerMovement[] movements = new PlayerMovement[2];
+    private float matchTimer;
+    private bool timerRunning;
+    private bool matchOver;
 
     void Start()
     {
@@ -39,6 +44,23 @@ public class BattleManager : MonoBehaviour
         SpawnPlayer(0);
         SpawnPlayer(1);
         hud.Initialize(players);
+        context.State.OnGateUnlocked += HandleGateUnlocked;
+    }
+
+    void Update()
+    {
+        if (!timerRunning || matchOver)
+        {
+            return;
+        }
+
+        matchTimer -= Time.deltaTime;
+        hud.SetTimer(matchTimer);
+
+        if (matchTimer <= 0f)
+        {
+            EndMatch();
+        }
     }
 
     private void SpawnPlayer(int playerIndex)
@@ -105,6 +127,11 @@ public class BattleManager : MonoBehaviour
         {
             players[playerIndex].AddScore(value);
         }
+
+        if (level.Grid.GetCellType(cell) == CellType.ExitOpen)
+        {
+            EndMatch();
+        }
     }
 
     private IEnumerator RespawnAfterDelay(int playerIndex)
@@ -113,4 +140,40 @@ public class BattleManager : MonoBehaviour
         SpawnPlayer(playerIndex);
     }
 
+    private void HandleGateUnlocked()
+    {
+        matchTimer = gateCountdown;
+        timerRunning = true;
+    }
+
+    private void EndMatch()
+    {
+        if (matchOver)
+        {
+            return;
+        }
+
+        matchOver = true;
+        timerRunning = false;
+
+        Time.timeScale = 0f;
+        AudioManager.Instance.PlayLevelComplete();
+
+        resultController.Show(GetWinner(), players);
+    }
+
+    private int GetWinner()
+    {
+        if (players[0].Score > players[1].Score)
+        {
+            return 0;
+        }
+
+        if (players[1].Score > players[0].Score)
+        {
+            return 1;
+        }
+
+        return -1;
+    }
 }
