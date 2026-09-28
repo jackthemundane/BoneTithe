@@ -31,12 +31,14 @@ public class BattleResultController : MonoBehaviour
 
     public void PlayAgain()
     {
+        GameManager.SkipIntros = true;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void ReturnToMenu()
     {
+        GameManager.SkipIntros = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuSceneName);
     }
